@@ -10,30 +10,20 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     
-    <link rel="stylesheet" href="css/base.css">
-    <link rel="stylesheet" href="css/auth.css">
-    <link rel="stylesheet" href="css/auth-mobile.css">
+    <link rel="stylesheet" href="css/base.css?v=site-garland-2">
+    <link rel="stylesheet" href="css/auth.css?v=auth-focus-3">
+    <link rel="stylesheet" href="css/auth-mobile.css?v=auth-panel-2">
     
-    <style>
-        .auth-container { max-width: 420px; margin: 0 auto; padding: 20px; }
-        .input-with-btn { position: relative; display: flex; align-items: center; }
-        .input-with-btn input { padding-right: 50px; }
-        .send-code-btn { position: absolute; right: 10px; background: transparent; border: none; color: #D4AF37; cursor: pointer; font-size: 20px; display: flex; align-items: center; justify-content: center; }
-        .send-code-btn:hover { transform: scale(1.1); }
-        #verify-block { display: none; margin-top: 20px; padding-top: 20px; border-top: 1px solid #2A2A2A; }
-        .verify-title { color: #D4AF37; font-size: 14px; margin-bottom: 10px; text-align: center; }
-        .verify-code-input { width: 100%; padding: 15px; background: #0A0A0A; border: 1px solid #2A2A2A; border-radius: 12px; color: #fff; text-align: center; font-size: 24px; letter-spacing: 10px; outline: none; margin-bottom: 15px; }
-    </style>
 </head>
 <body class="auth-page">
 
     <div class="video-background">
-        <video class="bg-video active" src="assets/videos/кадр1.mp4" muted playsinline autoplay></video>
-        <video class="bg-video" src="assets/videos/кадр2.mp4" muted playsinline></video>
-        <video class="bg-video" src="assets/videos/кадр3.mp4" muted playsinline></video>
-        <video class="bg-video" src="assets/videos/кадр4.mp4" muted playsinline></video>
-        <video class="bg-video" src="assets/videos/кадр5.mp4" muted playsinline></video>
-        <video class="bg-video" src="assets/videos/кадр6.mp4" muted playsinline></video>
+        <video class="bg-video active" data-video-src="assets/videos/кадр1.mp4" preload="none" muted playsinline></video>
+        <video class="bg-video" data-video-src="assets/videos/кадр2.mp4" preload="none" muted playsinline></video>
+        <video class="bg-video" data-video-src="assets/videos/кадр3.mp4" preload="none" muted playsinline></video>
+        <video class="bg-video" data-video-src="assets/videos/кадр4.mp4" preload="none" muted playsinline></video>
+        <video class="bg-video" data-video-src="assets/videos/кадр5.mp4" preload="none" muted playsinline></video>
+        <video class="bg-video" data-video-src="assets/videos/кадр6.mp4" preload="none" muted playsinline></video>
     </div>
     <div class="video-overlay"></div>
 
@@ -52,35 +42,39 @@
 
             <form id="register-form" class="auth-form">
                 <div class="input-group">
-                    <label>Имя</label>
-                    <input type="text" id="reg-name" placeholder="Ваше имя" required>
+                    <label for="reg-name">Имя</label>
+                    <input type="text" id="reg-name" name="name" placeholder="Ваше имя" autocomplete="name" maxlength="100" required>
                 </div>
                 <div class="input-group">
-                    <label>Email</label>
-                    <div class="input-with-btn">
-                        <input type="email" id="reg-email" placeholder="your@email.com" required>
-                        <button type="button" id="send-code-btn" class="send-code-btn" title="Отправить код">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
-                        </button>
-                    </div>
+                    <label for="reg-email">Email</label>
+                    <input type="email" id="reg-email" name="email" placeholder="your@email.com" autocomplete="email" maxlength="254" required>
                 </div>
                 <div class="input-group">
-                    <label>Пароль</label>
-                    <input type="password" id="reg-password" placeholder="Минимум 12 символов" minlength="12" autocomplete="new-password" required>
+                    <label for="reg-password">Пароль</label>
+                    <input type="password" id="reg-password" name="new-password" placeholder="Минимум 12 символов" minlength="12" maxlength="128" autocomplete="new-password" required>
                 </div>
                 <div id="captcha-register" class="auth-captcha" data-turnstile data-action="sign_up" hidden></div>
-
-                <!-- Блок подтверждения -->
-                <div id="verify-block">
-                    <p class="verify-title">Введите 4-значный код из письма</p>
-                    <input type="text" id="verify-code" class="verify-code-input" placeholder="0000" maxlength="4">
-                    <button type="button" id="verify-btn" class="btn btn--primary btn--full" style="background: #4CAF50; color: #fff; border: none;">Подтвердить почту</button>
-                </div>
+                <p id="register-message" class="auth-inline-error" role="status" aria-live="polite" hidden></p>
+                <button id="resend-confirmation" class="auth-resend-button" type="button" hidden>Отправить письмо ещё раз</button>
 
                 <div class="login-actions">
-                    <button type="submit" class="btn btn--primary btn--full" id="submit-register" style="display: none;">Зарегистрироваться</button>
+                    <button type="submit" class="btn btn--primary btn--full auth-submit-btn" id="submit-register">
+                        <span class="auth-submit-btn__label">Зарегистрироваться</span>
+                        <img class="auth-submit-btn__seed" src="assets/images/sunflower2.png" alt="" aria-hidden="true">
+                    </button>
                 </div>
             </form>
+
+            <details id="auth-connection-help" class="auth-connection-help">
+                <summary>Проблемы с подключением?</summary>
+                <p>Сайт не блокирует VPN, но VPN, прокси или сетевые фильтры иногда мешают запросу регистрации.</p>
+                <ol>
+                    <li>Обновите страницу и повторите попытку один раз.</li>
+                    <li>Если ошибка осталась — временно отключите VPN и попробуйте снова.</li>
+                    <li>Если VPN нужен — смените сервер/протокол или отключите фильтрацию трафика для сайта.</li>
+                    <li>Проверьте блокировщик рекламы, защищённый DNS и прокси; при необходимости попробуйте другую сеть.</li>
+                </ol>
+            </details>
 
             <div class="auth-divider">
                 <span>или войти через</span>
@@ -96,30 +90,25 @@
                     Google
                 </button>
             </div>
-            
+
+            <details class="auth-more-options">
+                <summary>Ещё</summary>
+                <div class="auth-more-options__content">
+                    <a href="courier-login.html">Вход для курьера</a>
+                    <a href="#" id="client-bot-link" data-telegram-bot-link="client" hidden target="_blank" rel="noopener noreferrer">Открыть Telegram-бот</a>
+                </div>
+            </details>
+
             <div class="auth-footer">
                 <p>Уже есть аккаунт? <a href="login.html">Войти</a></p>
             </div>
         </div>
     </div>
 
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            const videos = document.querySelectorAll('.bg-video');
-            if (videos.length <= 1) return;
-            let currentIndex = 0;
-            videos[0].play().catch(() => {});
-            setInterval(() => {
-                videos[currentIndex].classList.remove('active');
-                videos[currentIndex].pause();
-                currentIndex = (currentIndex + 1) % videos.length;
-                videos[currentIndex].classList.add('active');
-                videos[currentIndex].play().catch(() => {});
-            }, 10000);
-        });
-    </script>
-    <script type="module" src="js/auth.js"></script>
-    <script src="js/burger.js"></script>
-    <script src="js/site-status.js"></script>
+    <script src="js/auth-background.js?v=auth-background-1"></script>
+    <script type="module" src="js/auth.js?v=auth-flow-5"></script>
+    <script src="js/burger.js?v=production-nav-2"></script>
+    <script src="js/site-status.js?v=site-status-4"></script>
+    <script type="module" src="js/temporary-payment-notice.js?v=payment-ready-1"></script>
 </body>
 </html>

@@ -1,0 +1,465 @@
+.holiday-comic {
+    padding-block: clamp(42px, 7vw, 78px);
+}
+
+.holiday-comic__heading {
+    max-width: 760px;
+    margin: 0 auto 28px;
+    text-align: center;
+}
+
+.holiday-comic__heading .eyebrow {
+    margin: 0 0 10px;
+    color: var(--accent-green);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .14em;
+}
+
+.dark-theme .holiday-comic__heading .eyebrow {
+    color: var(--accent-gold);
+}
+
+.holiday-comic__heading h2 {
+    margin: 0 0 12px;
+    font-size: clamp(30px, 5vw, 50px);
+    letter-spacing: -.055em;
+}
+
+.holiday-comic__heading > p:last-child {
+    max-width: 620px;
+    margin: 0 auto;
+    color: var(--text-muted);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.holiday-comic__book {
+    display: grid;
+    grid-template-columns: minmax(0, 1.12fr) minmax(290px, .88fr);
+    max-width: 1080px;
+    margin-inline: auto;
+    padding: clamp(8px, 1.25vw, 14px);
+    border: 2px solid #263a2d;
+    border-radius: 12px;
+    background: #fff7e2;
+    box-shadow: 8px 8px 0 #d8b45d, 0 24px 60px rgba(32, 51, 35, .13);
+}
+
+.holiday-comic__stage {
+    position: relative;
+    min-width: 0;
+    min-height: clamp(340px, 38vw, 440px);
+    overflow: hidden;
+    isolation: isolate;
+    border: 3px solid #263a2d;
+    border-radius: 7px;
+    background-color: #e7eef0;
+}
+
+.holiday-comic__stage::before,
+.holiday-comic__stage::after {
+    position: absolute;
+    z-index: -1;
+    right: -8%;
+    bottom: -5%;
+    left: -8%;
+    height: 27%;
+    border-radius: 50% 50% 0 0;
+    content: "";
+}
+
+.holiday-comic__stage::before {
+    bottom: 8%;
+    left: 28%;
+    background: rgba(235, 243, 244, .88);
+    transform: rotate(-5deg);
+}
+
+.holiday-comic__stage::after {
+    background: linear-gradient(180deg, #f8fbf8, #e1ece8);
+}
+
+.holiday-comic__stage[data-place="snowy-yard"] {
+    background-image:
+        radial-gradient(circle, rgba(255,255,255,.92) 0 1.5px, transparent 2px),
+        radial-gradient(circle, rgba(226,241,248,.82) 0 2px, transparent 2.5px),
+        linear-gradient(180deg, #182f4b 0%, #7191a9 67%, #e8f0ef 67% 100%);
+    background-position: 0 0, 22px 18px, center;
+    background-size: 52px 48px, 76px 70px, auto;
+}
+
+.holiday-comic__stage[data-place="workshop"],
+.holiday-comic__stage[data-place="festive-kitchen"] {
+    background-image:
+        linear-gradient(180deg, rgba(28, 35, 25, .04), rgba(33, 39, 27, .18)),
+        url("../assets/images/games/catch-seeds/workshop-background.jpg");
+    background-position: center, center 52%;
+    background-size: cover;
+}
+
+.holiday-comic__stage[data-place="festive-kitchen"] {
+    background-image:
+        linear-gradient(180deg, rgba(245, 175, 101, .06), rgba(37, 43, 29, .16)),
+        url("../assets/images/games/catch-seeds/workshop-background.jpg");
+    background-position: center, center 78%;
+}
+
+.holiday-comic__stage[data-place="living-room"] {
+    background-image:
+        radial-gradient(ellipse at 50% 37%, rgba(251, 203, 108, .3), transparent 42%),
+        repeating-linear-gradient(90deg, transparent 0 48px, rgba(255, 226, 151, .08) 49px 51px, transparent 52px 96px),
+        linear-gradient(180deg, #253447 0%, #65493b 70%, #9a6f4a 70% 100%);
+}
+
+.holiday-comic__stage[data-place="snowy-yard"] .holiday-comic__window {
+    display: none;
+}
+
+.holiday-comic__location {
+    position: absolute;
+    z-index: 4;
+    top: 12px;
+    right: 12px;
+    padding: 7px 10px;
+    border: 2px solid #263a2d;
+    background: #fff7e2;
+    color: #263a2d;
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: .1em;
+    transform: rotate(2deg);
+}
+
+.holiday-comic__window {
+    position: absolute;
+    z-index: -1;
+    top: 11%;
+    left: 38%;
+    width: 25%;
+    height: 48%;
+    border: 8px solid rgba(246, 224, 172, .9);
+    border-radius: 48% 48% 4px 4px;
+    background:
+        linear-gradient(90deg, transparent 48%, rgba(255,255,255,.66) 49% 52%, transparent 53%),
+        linear-gradient(180deg, #8cb4cc 0 62%, #eef4ed 62% 100%);
+    box-shadow: 0 0 0 3px rgba(75, 53, 39, .32), 0 8px 30px rgba(31, 33, 25, .16);
+    opacity: .9;
+}
+
+.holiday-comic__stage[data-place="living-room"] .holiday-comic__window,
+.holiday-comic__stage[data-place="workshop"] .holiday-comic__window,
+.holiday-comic__stage[data-place="festive-kitchen"] .holiday-comic__window {
+    display: none;
+}
+
+.holiday-comic__tree {
+    position: absolute;
+    z-index: 0;
+    bottom: 6%;
+    left: 37%;
+    width: 31%;
+    max-height: 77%;
+    object-fit: contain;
+    filter: drop-shadow(0 10px 12px rgba(15, 23, 18, .24));
+}
+
+.holiday-comic__tree[hidden],
+.holiday-comic__actor[hidden] {
+    display: none;
+}
+
+.holiday-comic__actor {
+    position: absolute;
+    z-index: 2;
+    bottom: 2%;
+    display: block;
+    max-height: 73%;
+    object-fit: contain;
+    object-position: center bottom;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+.holiday-comic__actor--seed {
+    left: 5%;
+    width: clamp(112px, 19vw, 178px);
+    transform: rotate(-3deg);
+}
+
+.holiday-comic__actor--doctor {
+    right: 4%;
+    width: clamp(164px, 27vw, 236px);
+    transform: rotate(2deg);
+}
+
+.holiday-comic__actor--walnut {
+    left: 41%;
+    width: clamp(110px, 19vw, 170px);
+    transform: rotate(2deg);
+}
+
+.holiday-comic__stage[data-place="living-room"] .holiday-comic__tree {
+    left: 35%;
+    width: 40%;
+}
+
+.holiday-comic__stage[data-place="living-room"] .holiday-comic__actor--seed {
+    left: 4%;
+    width: clamp(96px, 15vw, 138px);
+}
+
+.holiday-comic__stage[data-place="living-room"] .holiday-comic__actor--doctor {
+    right: 3%;
+    width: clamp(128px, 19vw, 170px);
+}
+
+.holiday-comic__stage[data-place="living-room"] .holiday-comic__actor--walnut {
+    left: 43%;
+    width: clamp(92px, 14vw, 130px);
+}
+
+.holiday-comic__dialogue {
+    position: absolute;
+    z-index: 3;
+    top: 17%;
+    left: 5%;
+    max-width: min(330px, 58%);
+    margin: 0;
+    padding: 13px 16px;
+    border: 2px solid #263a2d;
+    border-radius: 18px 18px 18px 5px;
+    background: #fffdf5;
+    color: #233d2a;
+    font-size: clamp(16px, 2vw, 21px);
+    font-weight: 800;
+    line-height: 1.12;
+    box-shadow: 3px 4px 0 rgba(26, 48, 30, .18);
+}
+
+.holiday-comic__dialogue::after {
+    position: absolute;
+    bottom: -9px;
+    left: 22px;
+    width: 14px;
+    height: 14px;
+    border-right: 2px solid #263a2d;
+    border-bottom: 2px solid #263a2d;
+    background: #fffdf5;
+    content: "";
+    transform: rotate(45deg);
+}
+
+.holiday-comic__effect {
+    position: absolute;
+    z-index: 4;
+    right: 24%;
+    bottom: 19%;
+    color: #c7402f;
+    font-size: clamp(22px, 4vw, 40px);
+    font-weight: 1000;
+    letter-spacing: -.08em;
+    text-shadow: 2px 2px #fff7e2, 4px 4px #263a2d;
+    transform: rotate(-9deg);
+}
+
+.holiday-comic__story {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    justify-content: center;
+    padding: clamp(22px, 3vw, 38px);
+    border-left: 2px dashed rgba(38, 58, 45, .28);
+    color: #233d2a;
+}
+
+.holiday-comic__meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 18px;
+    color: #42684a;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .12em;
+}
+
+.holiday-comic__meta span:last-child {
+    flex: 0 0 auto;
+    color: var(--text-muted);
+    font-size: 10px;
+    letter-spacing: 0;
+}
+
+.holiday-comic__caption {
+    padding: 18px;
+    border: 2px solid #263a2d;
+    background: #fffdf5;
+    box-shadow: 4px 4px 0 rgba(216, 180, 93, .78);
+}
+
+.holiday-comic__caption h3 {
+    margin: 0 0 10px;
+    font-size: clamp(22px, 3.2vw, 34px);
+    letter-spacing: -.045em;
+    line-height: 1.04;
+}
+
+.holiday-comic__caption p {
+    min-height: 4.2em;
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.holiday-comic__progress {
+    height: 7px;
+    margin: 18px 0 14px;
+    overflow: hidden;
+    border-radius: 99px;
+    background: color-mix(in srgb, var(--accent-green) 12%, var(--border));
+}
+
+.holiday-comic__progress span {
+    display: block;
+    width: 25%;
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, #273f2d, #e0b83f);
+    transition: width .3s ease;
+}
+
+.holiday-comic__controls {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.holiday-comic__controls .btn {
+    min-height: 44px;
+}
+
+.holiday-comic__controls .btn[hidden] {
+    display: none;
+}
+
+.holiday-comic__navigation {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 7px;
+    margin-top: 12px;
+}
+
+.holiday-comic__navigation button {
+    min-width: 0;
+    min-height: 38px;
+    border: 2px solid #263a2d;
+    border-radius: 4px;
+    background: #fffdf5;
+    color: #263a2d;
+    font-size: 11px;
+    font-weight: 900;
+    cursor: pointer;
+    box-shadow: 2px 2px 0 rgba(38, 58, 45, .16);
+    transition: background .16s ease, transform .16s ease;
+}
+
+.holiday-comic__navigation button:hover {
+    transform: translateY(-2px);
+}
+
+.holiday-comic__navigation button[aria-current="step"] {
+    background: #f0d47a;
+    box-shadow: 2px 2px 0 #263a2d;
+}
+
+.holiday-comic__navigation button:focus-visible,
+.holiday-comic__recipe-link:focus-visible {
+    outline: 3px solid var(--accent-green);
+    outline-offset: 3px;
+}
+
+.holiday-comic__recipe-link {
+    align-self: flex-start;
+    margin-top: 12px;
+    color: #275b38;
+    font-size: 12px;
+    font-weight: 800;
+    text-decoration: none;
+}
+
+.holiday-comic__recipe-link:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.dark-theme .holiday-comic__heading .eyebrow,
+.dark-theme .holiday-comic__recipe-link {
+    color: var(--accent-gold);
+}
+
+@media (max-width: 760px) {
+    .holiday-comic__book {
+        grid-template-columns: minmax(0, 1fr);
+        padding: 8px;
+    }
+
+    .holiday-comic__stage {
+        min-height: clamp(300px, 78vw, 390px);
+    }
+
+    .holiday-comic__story {
+        padding: 18px 8px 8px;
+        border-top: 2px dashed rgba(38, 58, 45, .28);
+        border-left: 0;
+    }
+
+    .holiday-comic__meta {
+        margin-bottom: 12px;
+    }
+
+    .holiday-comic__caption p {
+        min-height: 0;
+    }
+
+    .holiday-comic__actor--walnut {
+        left: 38%;
+        width: clamp(94px, 26vw, 150px);
+    }
+}
+
+@media (max-width: 390px) {
+    .holiday-comic__dialogue {
+        top: 13%;
+        left: 12px;
+        max-width: min(230px, calc(100% - 24px));
+        padding: 10px 12px;
+        font-size: 15px;
+    }
+
+    .holiday-comic__caption {
+        padding: 14px;
+    }
+
+    .holiday-comic__controls .btn {
+        padding-inline: 9px;
+        font-size: 11px;
+    }
+
+    .holiday-comic__navigation {
+        gap: 5px;
+    }
+
+    .holiday-comic__navigation button {
+        min-height: 34px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .holiday-comic__progress span,
+    .holiday-comic__navigation button {
+        transition: none;
+    }
+}

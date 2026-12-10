@@ -1,18 +1,29 @@
  <!DOCTYPE html>
-    <html lang="ru">
+    <html lang="ru" class="home-page">
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="theme-color" content="#4a5d43">
+        <link rel="manifest" href="manifest.webmanifest">
+        <meta name="description" content="Растительные масла холодного отжима и продукты из семян от Dr. DarSun: урбеч, хумус и растительные напитки.">
+        <meta property="og:title" content="Dr. DarSun — продукты из семян и орехов">
+        <meta property="og:description" content="Знакомьтесь с растительными маслами, урбечем, хумусом и растительными напитками Dr. DarSun.">
+        <meta property="og:type" content="website">
+        <meta property="og:url" content="https://drdarsun.ru/">
+        <meta property="og:image" content="https://drdarsun.ru/assets/images/banner.png">
         <title>Dr. DarSun</title>
-        <link rel="stylesheet" href="css/base.css">
+        <link rel="stylesheet" href="css/base.css?v=site-garland-2">
+        <link rel="stylesheet" href="css/storefront.css?v=winter-vibe-1">
+        <link rel="stylesheet" href="css/new-year-comic.css?v=winter-vibe-1">
+        <link rel="stylesheet" href="css/seed-cartoon.css?v=winter-vibe-1">
         <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     </head>
-    <body>
+    <body class="home-page">
     <div id="preloader">
-        <div class="bg-image" id="bg-load_morning" style="background-image: url('assets/images/load_morning.png');"></div>
-        <div class="bg-image" id="bg-load_day" style="background-image: url('assets/images/load_day.png');"></div>
-        <div class="bg-image" id="bg-load_evening" style="background-image: url('assets/images/load_evening.png');"></div>
-        <div class="bg-image" id="bg-load_night" style="background-image: url('assets/images/load_night.png');"></div>
+        <div class="bg-image" id="bg-load_morning" data-background="assets/images/load_morning.png"></div>
+        <div class="bg-image" id="bg-load_day" data-background="assets/images/load_day.png"></div>
+        <div class="bg-image" id="bg-load_evening" data-background="assets/images/load_evening.png"></div>
+        <div class="bg-image" id="bg-load_night" data-background="assets/images/load_night.png"></div>
 
         <img src="assets/images/load_doctor.png" class="preloader-side left" alt="">
 
@@ -34,13 +45,14 @@
                 <a href="index.html" class="active">Главная</a>
                 <a href="catalog.html">Каталог</a>
                 <a href="about.html">О нас</a>
+                <a href="production.html">Производство</a>
                 <a href="scientists-about-oils.html">Учёные о маслах</a>
+                <a href="oil-catalog.html">Энциклопедия</a>
                 <a href="delivery.html">Доставка</a>
-                <a href="index.html#news">Новости</a>
             </nav>
     <div class="header__actions">
         <button class="theme-toggle" id="theme-toggle"></button>
-        <a href="cart.html" class="icon-btn">🛒</a>
+        <a href="cart.html" class="icon-btn" aria-label="Корзина"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 11.2a2 2 0 0 0 2 1.6h8.5a2 2 0 0 0 1.9-1.5L21 8H6"/><circle cx="10" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg></a>
         <div id="auth-buttons"></div> 
         <button class="burger" id="burger-btn"><span></span><span></span><span></span></button>
     </div>
@@ -50,18 +62,29 @@
             <a href="index.html">Главная</a>
             <a href="catalog.html">Каталог</a>
             <a href="about.html">О нас</a>
+            <a href="production.html">Производство</a>
             <a href="scientists-about-oils.html">Учёные о маслах</a>
+            <a href="oil-catalog.html">Энциклопедия продуктов</a>
             <a href="delivery.html">Доставка</a>
-            <a href="index.html#news">Новости</a>
         </div>
     </header>
 
         <section class="hero">
+            <div class="hero-globe hero-globe--background" aria-hidden="true">
+                <canvas data-oil-globe></canvas>
+            </div>
             <div class="container hero__inner">
                 <div class="hero__content">
-                    <h1 class="hero__title">Натуральные<br>растительные масла</h1>
-                    <p class="hero__subtitle">Для здоровья и вкуса. Отжимаем под заказ.</p>
-                    <a href="catalog.html" class="btn btn--primary">В каталог</a>
+                    <p class="eyebrow hero__eyebrow">ПРОДУКТЫ ИЗ СЕМЯН И ОРЕХОВ · ДЛЯ КАЖДОГО ДНЯ</p>
+                    <h1 class="hero__title" aria-label="Вкус начинается с заботы.">
+                        <span class="hero__title-oil" data-hero-headline aria-hidden="true">Вкус начинается с заботы.</span>
+                    </h1>
+                    <p class="hero__subtitle">Масла, урбеч, хумус, растительные напитки и другие продукты Dr. DarSun — для новых привычных вкусов.</p>
+                    <div class="hero__actions">
+                        <a href="catalog.html" class="btn btn--primary">Выбрать продукты <span aria-hidden="true">↗</span></a>
+                        <a href="custom-order.html" class="hero__secondary-link">Собрать свою смесь <span aria-hidden="true">↗</span></a>
+                        <a href="production.html" class="hero__secondary-link">Как мы производим <span aria-hidden="true">→</span></a>
+                    </div>
                 </div>
                 <div class="hero__image hero-scene" aria-hidden="true">
                     <img class="hero-scene__logo" src="assets/images/banner.png" alt="" draggable="false" fetchpriority="high">
@@ -87,14 +110,175 @@
             </div>
         </section>
 
-        <section class="video-section">
-            <video id="hero-video" src="assets/videos/маслосветлое.mp4" autoplay muted loop playsinline></video>
-            <div class="video-section__text">
-                <h2>Натурально. Вкусно. Полезно.</h2>
+        <section class="new-year-site-strip" aria-label="Новогоднее украшение Dr. DarSun">
+            <div class="new-year-scene">
+                <div class="new-year-character new-year-character--left" role="img" aria-label="Семечка подсолнечника танцует">
+                    <div class="new-year-rig new-year-rig--sunflower" aria-hidden="true">
+                        <img class="new-year-rig__layer" src="assets/images/games/catch-seeds/sunflower-mascot-rig-base.png?v=rig-2" alt="" loading="lazy" draggable="false">
+                        <img class="new-year-rig__layer new-year-rig__leg new-year-rig__leg--sunflower-left" src="assets/images/games/catch-seeds/sunflower-mascot-rig-leg-left.png?v=rig-2" alt="" loading="lazy" draggable="false">
+                        <img class="new-year-rig__layer new-year-rig__leg new-year-rig__leg--sunflower-right" src="assets/images/games/catch-seeds/sunflower-mascot-rig-leg-right.png?v=rig-2" alt="" loading="lazy" draggable="false">
+                        <img class="new-year-rig__layer new-year-rig__head new-year-rig__head--sunflower" src="assets/images/games/catch-seeds/sunflower-mascot-rig-head.png?v=rig-2" alt="" loading="lazy" draggable="false">
+                        <img class="new-year-rig__layer new-year-rig__arm new-year-rig__arm--sunflower" src="assets/images/games/catch-seeds/sunflower-mascot-rig-arm.png?v=rig-2" alt="" loading="lazy" draggable="false">
+                    </div>
+                </div>
+                <div class="new-year-center">
+                    <img class="new-year-tree" src="assets/images/games/catch-seeds/holiday-tree.png" alt="" loading="lazy">
+                    <div class="new-year-gifts" aria-hidden="true">
+                        <img src="assets/images/games/catch-seeds/gift-box.png" alt="" loading="lazy">
+                        <img src="assets/images/games/catch-seeds/gift-box.png" alt="" loading="lazy">
+                        <img src="assets/images/games/catch-seeds/gift-box.png" alt="" loading="lazy">
+                    </div>
+                </div>
+                <div class="new-year-character new-year-character--right" role="img" aria-label="Грецкий орех танцует">
+                    <div class="new-year-rig new-year-rig--walnut" aria-hidden="true">
+                        <img class="new-year-rig__layer" src="assets/images/games/catch-seeds/walnut-mascot-rig-base.png?v=rig-2" alt="" loading="lazy" draggable="false">
+                        <img class="new-year-rig__layer new-year-rig__leg new-year-rig__leg--walnut-left" src="assets/images/games/catch-seeds/walnut-mascot-rig-leg-left.png?v=rig-2" alt="" loading="lazy" draggable="false">
+                        <img class="new-year-rig__layer new-year-rig__leg new-year-rig__leg--walnut-right" src="assets/images/games/catch-seeds/walnut-mascot-rig-leg-right.png?v=rig-2" alt="" loading="lazy" draggable="false">
+                        <img class="new-year-rig__layer new-year-rig__head new-year-rig__head--walnut" src="assets/images/games/catch-seeds/walnut-mascot-rig-head.png?v=rig-2" alt="" loading="lazy" draggable="false">
+                        <img class="new-year-rig__layer new-year-rig__arm new-year-rig__arm--walnut" src="assets/images/games/catch-seeds/walnut-mascot-rig-arm.png?v=rig-2" alt="" loading="lazy" draggable="false">
+                    </div>
+                </div>
+            </div>
+            <div class="new-year-runner" aria-hidden="true">
+                <div class="new-year-runner__figure">
+                    <img class="new-year-runner__layer" src="assets/images/games/catch-seeds/darsun-holiday-run-base.png" alt="" draggable="false">
+                    <img class="new-year-runner__layer new-year-runner__leg new-year-runner__leg--left" src="assets/images/games/catch-seeds/darsun-holiday-run-leg-left.png" alt="" draggable="false">
+                    <img class="new-year-runner__layer new-year-runner__leg new-year-runner__leg--right" src="assets/images/games/catch-seeds/darsun-holiday-run-leg-right.png" alt="" draggable="false">
+                    <img class="new-year-runner__layer new-year-runner__arm new-year-runner__arm--wave" src="assets/images/games/catch-seeds/darsun-holiday-run-arm-wave.png" alt="" draggable="false">
+                    <img class="new-year-runner__layer new-year-runner__arm new-year-runner__arm--pick" src="assets/images/games/catch-seeds/darsun-holiday-run-arm-pick.png" alt="" draggable="false">
+                </div>
+            </div>
+            <div class="new-year-gift-trail" aria-hidden="true">
+                <img class="new-year-runner__gift new-year-runner__gift--forward-one" src="assets/images/games/catch-seeds/gift-box.png" alt="" draggable="false">
+                <img class="new-year-runner__gift new-year-runner__gift--forward-two" src="assets/images/games/catch-seeds/gift-box.png" alt="" draggable="false">
+                <img class="new-year-runner__gift new-year-runner__gift--forward-three" src="assets/images/games/catch-seeds/gift-box.png" alt="" draggable="false">
+                <img class="new-year-runner__gift new-year-runner__gift--return-one" src="assets/images/games/catch-seeds/gift-box.png" alt="" draggable="false">
+                <img class="new-year-runner__gift new-year-runner__gift--return-two" src="assets/images/games/catch-seeds/gift-box.png" alt="" draggable="false">
+                <img class="new-year-runner__gift new-year-runner__gift--return-three" src="assets/images/games/catch-seeds/gift-box.png" alt="" draggable="false">
             </div>
         </section>
 
-        <section class="features">
+        <section class="holiday-comic container" aria-labelledby="holiday-comic-title" data-holiday-comic>
+            <header class="holiday-comic__heading">
+                <p class="eyebrow">ЗИМНИЙ ВЫПУСК · ЛИСТАЙ КАДРЫ</p>
+                <h2 id="holiday-comic-title">Тайна тёплой мастерской</h2>
+                <p>Снег за окном, огни на кухне и маленькая история про подарок, который пахнет домом.</p>
+            </header>
+
+            <div class="holiday-comic__book">
+                <div class="holiday-comic__stage" id="holiday-comic-stage" data-place="snowy-yard" aria-hidden="true">
+                    <span class="holiday-comic__location" data-holiday-location>Снежный двор</span>
+                    <span class="holiday-comic__window" aria-hidden="true"></span>
+                    <img class="holiday-comic__tree" data-holiday-tree src="assets/images/games/catch-seeds/holiday-tree.png" alt="" hidden>
+                    <img class="holiday-comic__actor holiday-comic__actor--seed" data-holiday-actor="seed" src="assets/images/games/catch-seeds/sunflower-mascot-santa-wave.png" alt="" loading="lazy" decoding="async">
+                    <img class="holiday-comic__actor holiday-comic__actor--doctor" data-holiday-actor="doctor" src="assets/images/games/catch-seeds/doctor-santa-snowflake.png" alt="" loading="lazy" decoding="async">
+                    <img class="holiday-comic__actor holiday-comic__actor--walnut" data-holiday-actor="walnut" src="assets/images/games/catch-seeds/walnut-mascot-holiday.png" alt="" loading="lazy" decoding="async" hidden>
+                    <p class="holiday-comic__dialogue" data-holiday-dialogue>«Доктор, куда ведёт эта снежная дорожка?»</p>
+                    <span class="holiday-comic__effect" data-holiday-effect aria-hidden="true">СКРИП!</span>
+                </div>
+                <div class="holiday-comic__story">
+                    <div class="holiday-comic__meta">
+                        <span>СЕМЕЧКА И ДАРСАН</span>
+                        <span data-holiday-count>Кадр 1 из 4</span>
+                    </div>
+                    <div class="holiday-comic__caption" aria-live="polite" aria-atomic="true">
+                        <h3 data-holiday-title>Снежная дорожка</h3>
+                        <p data-holiday-copy>Семечка и Доктор ДарСан идут сквозь тихий зимний вечер — кажется, впереди их ждёт тёплый свет.</p>
+                    </div>
+                    <div class="holiday-comic__progress" role="progressbar" aria-label="Прогресс зимнего комикса" aria-valuemin="1" aria-valuemax="4" aria-valuenow="1">
+                        <span data-holiday-progress></span>
+                    </div>
+                    <div class="holiday-comic__controls">
+                        <button class="btn" type="button" data-holiday-previous disabled>← Назад</button>
+                        <button class="btn btn--primary" type="button" data-holiday-next>Дальше →</button>
+                        <button class="btn" type="button" data-holiday-replay hidden>Сначала</button>
+                    </div>
+                    <nav class="holiday-comic__navigation" aria-label="Перейти к кадру зимнего комикса">
+                        <button type="button" data-holiday-frame="0" aria-label="Кадр 1: Снежный двор" aria-current="step">01</button>
+                        <button type="button" data-holiday-frame="1" aria-label="Кадр 2: Мастерская">02</button>
+                        <button type="button" data-holiday-frame="2" aria-label="Кадр 3: Праздничная кухня">03</button>
+                        <button type="button" data-holiday-frame="3" aria-label="Кадр 4: У ёлки">04</button>
+                    </nav>
+                    <a class="holiday-comic__recipe-link" href="#home-holiday-guide-title" data-holiday-recipe-link hidden>К праздничному столу →</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="seed-cartoon container" id="seed-cartoon" aria-labelledby="seed-cartoon-title" data-seed-cartoon>
+            <header class="seed-cartoon__heading">
+                <p class="eyebrow">ИНТЕРАКТИВНЫЙ КОМИКС · DR. DARSUN</p>
+                <h2 id="seed-cartoon-title">Как Семечка нашла путь на кухню</h2>
+                <p>Пять кадров, реплики в облачках и вкусный финал. Листай вперёд или возвращайся к предыдущей сцене.</p>
+            </header>
+
+            <div class="seed-cartoon__play">
+                <div class="seed-cartoon__stage" id="seed-cartoon-stage" data-scene="field" aria-hidden="true">
+                    <span class="seed-cartoon__frame-stamp" aria-hidden="true">DR. DARSUN · № 01</span>
+                    <span class="seed-cartoon__sun"></span>
+                    <span class="seed-cartoon__hill seed-cartoon__hill--back"></span>
+                    <span class="seed-cartoon__hill seed-cartoon__hill--front"></span>
+                    <img class="seed-cartoon__seed" src="assets/images/games/catch-seeds/sunflower-mascot-happy.png" alt="" loading="lazy" decoding="async">
+                    <img class="seed-cartoon__doctor" src="assets/images/games/catch-seeds/doctor-welcome-wave.png" alt="" loading="lazy" decoding="async">
+                    <p class="seed-cartoon__dialogue" id="seed-cartoon-dialogue">«Привет! Я маленькая Семечка — и у меня большое путешествие!»</p>
+                    <span class="seed-cartoon__sound-effect" id="seed-cartoon-effect" aria-hidden="true">УРА!</span>
+                </div>
+
+                <div class="seed-cartoon__story">
+                    <div class="seed-cartoon__story-meta">
+                        <span class="eyebrow">ПОДПИСЬ К КАДРУ</span>
+                        <span id="seed-cartoon-count">Кадр 1 из 5</span>
+                    </div>
+                    <div class="seed-cartoon__caption" id="seed-cartoon-copy" aria-live="polite" aria-atomic="true">
+                        <h3 id="seed-cartoon-step-title">Знакомься: это Семечка!</h3>
+                        <p id="seed-cartoon-step-text">Она выглядывает из корзинки доктора ДарСана и зовёт нас в путь — от поля до вкусной идеи на кухне.</p>
+                    </div>
+                    <div class="seed-cartoon__progress" role="progressbar" aria-label="Прогресс комикса" aria-valuemin="1" aria-valuemax="5" aria-valuenow="1">
+                        <span id="seed-cartoon-progress"></span>
+                    </div>
+                    <div class="seed-cartoon__controls">
+                        <button class="btn" id="seed-cartoon-previous" type="button" disabled>← Назад</button>
+                        <button class="btn btn--primary" id="seed-cartoon-next" type="button">Дальше →</button>
+                        <button class="btn seed-cartoon__replay" id="seed-cartoon-replay" type="button" hidden>Сначала</button>
+                    </div>
+                    <nav class="seed-cartoon__panel-nav" aria-label="Перейти к кадру комикса">
+                        <button type="button" data-seed-cartoon-frame="0" aria-label="Кадр 1: Поле" aria-current="step">01</button>
+                        <button type="button" data-seed-cartoon-frame="1" aria-label="Кадр 2: Знакомство">02</button>
+                        <button type="button" data-seed-cartoon-frame="2" aria-label="Кадр 3: Пресс">03</button>
+                        <button type="button" data-seed-cartoon-frame="3" aria-label="Кадр 4: Бутылка">04</button>
+                        <button type="button" data-seed-cartoon-frame="4" aria-label="Кадр 5: Кухня">05</button>
+                    </nav>
+                </div>
+            </div>
+
+            <p class="seed-cartoon__note">Это сказочная иллюстрация общего пути: точные этапы, состав и условия хранения конкретного продукта смотрите на его упаковке.</p>
+
+            <section class="seed-cartoon__recipes" id="seed-cartoon-recipes" aria-labelledby="seed-cartoon-recipes-title" hidden>
+                <div>
+                    <p class="eyebrow">А ВОТ И ВКУСНЫЙ ФИНАЛ</p>
+                    <h3 id="seed-cartoon-recipes-title">Выбирай рецепт — ДарСан проведёт по шагам</h3>
+                </div>
+                <div class="seed-cartoon__recipe-list">
+                    <article class="seed-cartoon__recipe">
+                        <span aria-hidden="true">🥗</span>
+                        <div>
+                            <h4>Свёкла, груша и масло</h4>
+                            <p>Соберём яркий салат и заправку.</p>
+                        </div>
+                        <button class="btn btn--primary" type="button" data-kitchen-open="beet-salad">Готовить</button>
+                    </article>
+                    <article class="seed-cartoon__recipe">
+                        <span aria-hidden="true">🍎</span>
+                        <div>
+                            <h4>Урбеч, мёд и фрукты</h4>
+                            <p>Простая идея для завтрака или перекуса.</p>
+                        </div>
+                        <button class="btn btn--primary" type="button" data-kitchen-open="urbech-fruit">Собрать</button>
+                    </article>
+                </div>
+            </section>
+        </section>
+
+        <section class="features" aria-label="Преимущества Dr. DarSun">
             <div class="container features__grid">
                 <div class="feature-card"><span class="feature__icon"><img class="theme-asset-light" src="assets/images/check.png" alt=""><img class="theme-asset-dark" src="assets/images/check_dark.png" alt=""></span><div class="feature__text"><h3>100% натурально</h3><p>Без добавок</p></div></div>
                 <div class="feature-card"><span class="feature__icon"><img class="theme-asset-light" src="assets/images/energy.png" alt=""><img class="theme-asset-dark" src="assets/images/energy_dark.png" alt=""></span><div class="feature__text"><h3>Холодный отжим</h3><p>Бережный способ производства</p></div></div>
@@ -102,34 +286,191 @@
             </div>
         </section>
 
-        <section class="news-section container" id="news" aria-labelledby="news-title">
-            <div class="news-section__heading">
-                <div>
-                    <p class="eyebrow">НОВОСТИ DR. DARSUN</p>
-                    <h2 id="news-title">Новости и полезное</h2>
-                </div>
-                <img src="assets/images/hello.png" alt="" aria-hidden="true">
+        <section class="home-holiday-guide container" aria-labelledby="home-holiday-guide-title">
+            <header class="home-holiday-guide__heading">
+                <p class="eyebrow">ИДЕИ НА КАЖДЫЙ ДЕНЬ</p>
+                <h2 id="home-holiday-guide-title">Что приготовить с нашими продуктами</h2>
+                <p>Три простых идеи с продуктами Dr. DarSun — без сложных рецептов и лишних обещаний.</p>
+            </header>
+            <div class="home-holiday-guide__grid">
+                <article class="home-holiday-card">
+                    <p class="home-holiday-card__number">01 · САЛАТ</p>
+                    <h3>Свёкла, груша и масло</h3>
+                    <p>На две порции возьмите крупную запечённую свёклу, грушу и горсть салатных листьев. Смешайте столовую ложку масла холодного отжима с чайной ложкой лимонного сока и щепоткой соли. Заправьте перед подачей.</p>
+                    <button class="home-holiday-card__kitchen" type="button" data-kitchen-open="beet-salad">Готовить по шагам</button>
+                    <a href="catalog.html?type=oil">Выбрать масло для салатов <span aria-hidden="true">↗</span></a>
+                </article>
+                <article class="home-holiday-card">
+                    <p class="home-holiday-card__number">02 · К ЧАЮ</p>
+                    <h3>Урбеч, мёд и фрукты</h3>
+                    <p>Подавайте урбеч с ломтиками яблока или груши, тостами и мёдом. Добавьте мёд по вкусу в отдельную порцию пасты — так каждый выберет свою сладость, а содержимое банки останется неизменным.</p>
+                    <button class="home-holiday-card__kitchen" type="button" data-kitchen-open="urbech-fruit">Собрать подачу по шагам</button>
+                    <a href="catalog.html?type=urbech">Найти урбеч и пасты <span aria-hidden="true">↗</span></a>
+                </article>
+                <article class="home-holiday-card">
+                    <p class="home-holiday-card__number">03 · К ЗАКУСКЕ</p>
+                    <h3>Хумус и овощи</h3>
+                    <p>Поставьте хумус в центр стола, рядом выложите огурец, морковь и ломтики хлеба. Состав и возможные аллергены проверьте на упаковке.</p>
+                    <button class="home-holiday-card__kitchen" type="button" data-kitchen-open="hummus-dip">Собрать подачу по шагам</button>
+                    <a href="catalog.html?type=hummus">Выбрать хумус <span aria-hidden="true">↗</span></a>
+                </article>
             </div>
-            <article class="news-card news-card--science">
-                <time datetime="2026-11-19">19 ноября 2026</time>
-                <h3>Выбирайте масло с подробностями</h3>
-                <p>В карточке товара можно посмотреть важные характеристики, если они указаны: объём, упаковку, способ отжима и срок хранения. А в каталоге масел — подробнее узнать о разных видах.</p>
-                <a class="btn btn--primary" href="catalog.html">Открыть каталог</a>
-                <a class="btn" href="oil-catalog.html">Узнать о видах масел</a>
-            </article>
-            <article class="news-card news-card--bots">
-                <time datetime="2026-11-18">18 ноября 2026</time>
-                <h3>Покупки и помощь — в Telegram</h3>
-                <p>Клиентский бот помогает искать товары и смотреть свои заказы. Отдельный бот кодов нужен для безопасной привязки аккаунта, а бот-помощник — чтобы задать вопрос или обратиться в поддержку.</p>
-                <a class="btn btn--primary" href="about.html#telegram-learning">Обучение по клиентским ботам</a>
-            </article>
-            <article class="news-card news-card--science">
-                <time datetime="2026-11-18">18 ноября 2026</time>
-                <h3>Новый раздел: «Учёные о маслах»</h3>
-                <p>Открыли справочный раздел о составе растительных масел, незаменимых жирных кислотах, окислении и хранении. В карточках подходящих товаров появился краткий ориентир по составу; точные значения зависят от сырья и партии.</p>
-                <a class="btn btn--primary" href="scientists-about-oils.html">Открыть раздел</a>
-            </article>
+            <aside class="home-holiday-storage" aria-labelledby="home-holiday-storage-title">
+                <div>
+                    <p class="home-holiday-card__number">КОРОТКАЯ ПАМЯТКА</p>
+                    <h3 id="home-holiday-storage-title">Как хранить урбеч после вскрытия</h3>
+                </div>
+                <p>Плотно закрывайте банку, берите пасту чистой сухой ложкой и держите её вдали от солнца и плиты. Срок и место хранения зависят от состава — ориентируйтесь на этикетку, особенно если там указан холодильник. Если в составе только семена или орехи, масло может отделяться: перемешайте пасту сухой ложкой. Мёд добавляйте в порцию, не в общую банку.</p>
+            </aside>
         </section>
+
+        <section class="home-holiday-picker container" aria-labelledby="home-holiday-picker-title">
+            <header class="home-holiday-picker__heading">
+                <p class="eyebrow">НЕ МОЖЕШЬ ВЫБРАТЬ?</p>
+                <h2 id="home-holiday-picker-title">Крути — и собирай вкус</h2>
+                <p>Два отдельных колеса: одно подскажет продукт, другое — идею подачи. Крути любое или оба по очереди.</p>
+            </header>
+            <div class="home-holiday-picker__grid">
+                <article class="home-picker-card">
+                    <p class="home-holiday-card__number">КОЛЕСО 01 · ЧТО ВЗЯТЬ</p>
+                    <h3>Выбери продукт</h3>
+                    <div class="home-picker-wheel-stage">
+                        <span class="home-picker-wheel-pointer" aria-hidden="true"></span>
+                        <div class="home-picker-wheel home-picker-wheel--products" data-holiday-wheel="product" aria-hidden="true"></div>
+                        <span class="home-picker-wheel-hub" aria-hidden="true">КРУТИ</span>
+                    </div>
+                    <ul class="home-picker-options" aria-label="Варианты продуктов">
+                        <li>масло</li>
+                        <li>урбеч</li>
+                        <li>хумус</li>
+                        <li>напиток</li>
+                    </ul>
+                    <button class="btn btn--primary home-picker-button" type="button" data-holiday-spin="product" aria-controls="holiday-product-result">Крутить продукты</button>
+                    <div class="home-picker-result" id="holiday-product-result" data-holiday-result="product" aria-live="polite" aria-atomic="true">
+                        <p>Нажми на кнопку — колесо выберет категорию.</p>
+                    </div>
+                </article>
+                <article class="home-picker-card">
+                    <p class="home-holiday-card__number">КОЛЕСО 02 · КАК ПОДАТЬ</p>
+                    <h3>Поймай идею</h3>
+                    <div class="home-picker-wheel-stage">
+                        <span class="home-picker-wheel-pointer" aria-hidden="true"></span>
+                        <div class="home-picker-wheel home-picker-wheel--ideas" data-holiday-wheel="idea" aria-hidden="true"></div>
+                        <span class="home-picker-wheel-hub" aria-hidden="true">КРУТИ</span>
+                    </div>
+                    <ul class="home-picker-options home-picker-options--ideas" aria-label="Идеи для подачи">
+                        <li>заправка</li>
+                        <li>фрукты и урбеч</li>
+                        <li>овощной дип</li>
+                        <li>масло к овощам</li>
+                        <li>тост к чаю</li>
+                        <li>пряный напиток</li>
+                    </ul>
+                    <button class="btn btn--primary home-picker-button" type="button" data-holiday-spin="idea" aria-controls="holiday-idea-result">Крутить идеи</button>
+                    <div class="home-picker-result" id="holiday-idea-result" data-holiday-result="idea" aria-live="polite" aria-atomic="true">
+                        <p>Крути отдельно — получишь простую идею с ингредиентами.</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="home-collection container" aria-labelledby="home-collection-title">
+            <div class="home-collection__heading">
+                <div>
+                    <p class="eyebrow">МАСЛА · ПАСТЫ · ХУМУС · НАПИТКИ</p>
+                    <h2 id="home-collection-title">С чего начнём?</h2>
+                    <p>Выберите категорию — в каталоге собраны все доступные продукты.</p>
+                </div>
+                <a class="home-collection__all" href="catalog.html">Весь каталог <span aria-hidden="true">↗</span></a>
+            </div>
+            <div class="home-collection__grid">
+                <a class="home-category home-category--oil" href="catalog.html?type=oil">
+                    <span class="home-category__art"><img src="assets/images/oils/sunflower.svg" alt="" loading="lazy"></span>
+                    <span class="home-category__body"><span class="home-category__index">01 / МАСЛА</span><span class="home-category__title">Масла холодного отжима</span><span class="home-category__description">Подсолнечное, ореховое и другие</span><span class="home-category__link">Выбрать масло <span aria-hidden="true">→</span></span></span>
+                </a>
+                <a class="home-category home-category--urbech" href="catalog.html?type=urbech">
+                    <span class="home-category__art"><img src="assets/images/encyclopedia/urbech.svg" alt="" loading="lazy"></span>
+                    <span class="home-category__body"><span class="home-category__index">02 / ПАСТЫ</span><span class="home-category__title">Урбеч и ореховые пасты</span><span class="home-category__description">Смотрите состав и выбирайте вкус</span><span class="home-category__link">Открыть раздел <span aria-hidden="true">→</span></span></span>
+                </a>
+                <a class="home-category home-category--hummus" href="catalog.html?type=hummus">
+                    <span class="home-category__art"><img src="assets/images/encyclopedia/hummus.svg" alt="" loading="lazy"></span>
+                    <span class="home-category__body"><span class="home-category__index">03 / ЗАКУСКИ</span><span class="home-category__title">Хумус для яркого стола</span><span class="home-category__description">Разные варианты и сочетания</span><span class="home-category__link">Найти своё <span aria-hidden="true">→</span></span></span>
+                </a>
+                <a class="home-category home-category--milk" href="catalog.html?type=milk">
+                    <span class="home-category__art"><img src="assets/images/encyclopedia/plant-milk.svg" alt="" loading="lazy"></span>
+                    <span class="home-category__body"><span class="home-category__index">04 / НАПИТКИ</span><span class="home-category__title">Растительные напитки</span><span class="home-category__description">На основе семян и орехов</span><span class="home-category__link">Смотреть варианты <span aria-hidden="true">→</span></span></span>
+                </a>
+                <a class="home-category home-category--other" href="catalog.html?type=other">
+                    <span class="home-category__art"><img src="assets/images/walnut2.png" alt="" loading="lazy"></span>
+                    <span class="home-category__body"><span class="home-category__index">05 / ЕЩЁ</span><span class="home-category__title">Другие продукты</span><span class="home-category__description">Весь ассортимент каталога</span><span class="home-category__link">Открыть каталог <span aria-hidden="true">→</span></span></span>
+                </a>
+            </div>
+        </section>
+
+        <section class="oil-finder container" aria-labelledby="oil-finder-title">
+            <div class="oil-finder__heading">
+                <p class="eyebrow">НЕБОЛЬШАЯ ПОДСКАЗКА</p>
+                <h2 id="oil-finder-title">Какое масло вам интересно?</h2>
+                <p>Выберите задачу — подскажем, с каких страниц справочника начать.</p>
+            </div>
+            <div class="oil-finder__choices" role="group" aria-label="Для чего выбираете масло">
+                <button class="oil-finder__choice" type="button" data-oil-use="salad">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13h16l-1.2 5.2a2 2 0 0 1-2 1.5H7.2a2 2 0 0 1-2-1.5L4 13Z"/><path d="M3 10h18M8 7c-.8-1 .4-1.6 0-3m5 3c-.8-1 .4-1.6 0-3m5 3c-.8-1 .4-1.6 0-3"/></svg>
+                    <span>Для салатов и холодных блюд</span>
+                </button>
+                <button class="oil-finder__choice" type="button" data-oil-use="everyday">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M6 17h12l-1-8H7l-1 8Z"/><path d="M9 6c0-1.2 1-1.5 1-2.5M14 6c0-1.2 1-1.5 1-2.5"/></svg>
+                    <span>Для повседневной кухни</span>
+                </button>
+                <button class="oil-finder__choice" type="button" data-oil-use="flavor">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5c-1.7 2.5-6 7.1-6 11a6 6 0 0 0 12 0c0-3.9-4.3-8.5-6-11Z"/><path d="M9 15.5c.3 1.5 1.3 2.3 2.8 2.5"/></svg>
+                    <span>Хочу попробовать яркий вкус</span>
+                </button>
+                <button class="oil-finder__choice" type="button" data-oil-use="care">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.3-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.7-7 10-7 10Z"/><path d="M9 12h6"/></svg>
+                    <span>Для косметического ухода</span>
+                </button>
+            </div>
+            <div class="oil-finder__result" id="oil-finder-result" aria-live="polite" hidden></div>
+        </section>
+
+        <div class="recipe-kitchen-modal" id="recipe-kitchen-modal" hidden>
+            <section class="recipe-kitchen" role="dialog" aria-modal="true" aria-labelledby="kitchen-recipe-title">
+                <header class="recipe-kitchen__header">
+                    <div>
+                        <p class="eyebrow">РЕЖИМ ГОТОВКИ</p>
+                        <h2 id="kitchen-recipe-title"></h2>
+                    </div>
+                    <button class="recipe-kitchen__close" type="button" data-kitchen-close aria-label="Закрыть режим готовки">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+                    </button>
+                </header>
+                <div class="recipe-kitchen__portions">
+                    <label for="kitchen-portions">Количество порций</label>
+                    <input id="kitchen-portions" type="number" min="1" max="12" step="1" value="2">
+                </div>
+                <section class="recipe-kitchen__ingredients" aria-labelledby="kitchen-ingredients-title">
+                    <h3 id="kitchen-ingredients-title">Что подготовить</h3>
+                    <ul id="kitchen-ingredients"></ul>
+                </section>
+                <section class="recipe-kitchen__step" aria-live="polite" aria-atomic="true">
+                    <p class="recipe-kitchen__step-count" id="kitchen-step-count"></p>
+                    <h3 id="kitchen-step-title"></h3>
+                    <p id="kitchen-step-text"></p>
+                    <div class="recipe-kitchen__timer" id="kitchen-timer" hidden>
+                        <p id="kitchen-timer-status" role="status" aria-live="polite"></p>
+                        <div>
+                            <button class="btn btn--primary" id="kitchen-timer-toggle" type="button">Запустить таймер</button>
+                            <button class="btn" id="kitchen-timer-reset" type="button">Сбросить</button>
+                        </div>
+                    </div>
+                </section>
+                <footer class="recipe-kitchen__actions">
+                    <button class="btn" id="kitchen-previous" type="button">Назад</button>
+                    <button class="btn btn--primary" id="kitchen-next" type="button">Следующий шаг</button>
+                </footer>
+            </section>
+        </div>
 
         <footer class="footer">
             <div class="container footer__inner">
@@ -138,14 +479,17 @@
                         <img src="assets/images/logo_full.png" alt="Dr. DarSun">
                         <span class="footer__brand-text">Dr. DarSun</span>
                     </div>
-                    <p class="footer__desc">Премиальные растительные масла. Сделано с душой.</p>
+                    <p class="footer__desc">Растительные масла и продукты из семян. Сделано с душой.</p>
                 </div>
                 <div class="footer__col">
                     <h4>Покупателям</h4>
                     <a href="catalog.html">Каталог</a>
-                    <a href="oil-catalog.html">Справочник масел</a>
+                    <a href="oil-catalog.html">Энциклопедия продуктов</a>
+                    <a href="loyalty.html">Бонусная программа · готовим</a>
                     <a href="delivery.html">Доставка</a>
                     <a href="about.html">О нас</a>
+                    <a href="courier-login.html">Курьер</a>
+                    <a href="factory-login.html">Вход для производства</a>
                 </div>
                 <div class="footer__col">
                     <h4>Контакты</h4>
@@ -153,9 +497,9 @@
                     <div class="socials">
                         <a href="https://vk.ru/drdarsun" target="_blank" rel="noopener noreferrer" class="social-link social-icon" aria-label="ВКонтакте"><img class="theme-asset-light" src="assets/images/vk.png" alt="ВКонтакте"><img class="theme-asset-dark" src="assets/images/vk_dark.png" alt=""></a>
                         <a href="https://t.me/drdarsun" target="_blank" rel="noopener noreferrer" class="social-link social-icon" aria-label="Telegram"><img class="theme-asset-light" src="assets/images/telegram.png" alt="Telegram"><img class="theme-asset-dark" src="assets/images/telegram_dark.png" alt=""></a>
-                        <a href="https://www.instagram.com/drdarsun/" target="_blank" rel="noopener noreferrer" class="social-link">Instagram*</a>
+                        <span class="social-link">Instagram*</span>
                     </div>
-                    <p class="social-disclaimer">* Instagram — продукт Meta, организации, деятельность которой запрещена на территории РФ. Аккаунт ведётся с соблюдением требований законодательства РФ.</p>
+                    <p class="social-disclaimer">* Instagram — сервис Meta Platforms Inc., признанной экстремистской организацией; её деятельность запрещена на территории РФ.</p>
                 </div>
             </div>
             <div class="footer__bottom">
@@ -163,59 +507,96 @@
             </div>
         </footer>
 
-        <button id="bot-toggle" class="chat-launcher" type="button" aria-label="Открыть чат с Доктором ДарСан" aria-controls="bot-modal" aria-expanded="false">✳</button>
-        <button id="snake-toggle" class="snake-launcher" type="button" aria-label="Открыть игру Змейка" aria-controls="snake-modal" aria-expanded="false">🐍</button>
-        <section class="snake-modal" id="snake-modal" aria-hidden="true" hidden>
-            <div class="snake-modal__panel" role="dialog" aria-modal="true" aria-labelledby="snake-title">
-                <header class="snake-modal__header">
+        <button id="catch-game-toggle" class="catch-game-launcher" type="button" aria-label="Играть: поймай семечки" aria-controls="catch-game-modal" aria-expanded="false"><img src="assets/images/games/catch-seeds/sunflower-mascot-happy.png" alt="" loading="lazy"></button>
+        <button id="site-assistant-toggle" class="chat-launcher" type="button" aria-label="Открыть чат с Доктором ДарСан" aria-controls="site-assistant-modal" aria-expanded="false" data-assistant-toggle><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H6l-3 2v-6a7.5 7.5 0 1 1 17-3.5Z"/><path d="M8 11h.01M12 11h.01M16 11h.01"/></svg></button>
+        <section class="catch-game-modal" id="catch-game-modal" aria-hidden="true" hidden>
+            <div class="catch-game-modal__panel" role="dialog" aria-modal="true" aria-labelledby="catch-game-title">
+                <header class="catch-game-modal__header">
                     <div>
-                        <h2 id="snake-title">Змейка</h2>
-                        <p>Собирай солнышки и не врезайся в себя.</p>
+                        <h2 id="catch-game-title">Поймай семечки!</h2>
+                        <p>Помоги Доктору ДарСану собрать урожай к Новому году.</p>
                     </div>
-                    <button id="snake-close" type="button" aria-label="Закрыть игру">×</button>
+                    <button id="catch-game-sound" type="button" class="catch-game-modal__sound" aria-label="Выключить музыку и звуковые эффекты" aria-pressed="true" title="Музыка Loyalty Freak Music, CC0 1.0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6l-5 4H4z"/><path data-sound-on d="M16 9a5 5 0 0 1 0 6m2.5-8.5a8.5 8.5 0 0 1 0 11"/><path data-sound-off d="m16 9 5 6m0-6-5 6"/></svg></button>
+                    <button id="catch-game-pause" type="button" class="catch-game-modal__pause" aria-label="Поставить игру на паузу" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path data-pause-icon d="M8 5v14M16 5v14"/><path data-resume-icon d="m8 5 12 7-12 7z"/></svg></button>
+                    <button id="catch-game-close" type="button" aria-label="Закрыть игру"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
                 </header>
-                <div class="snake-modal__score">Счёт: <strong id="snake-score">0</strong><span>Рекорд: <strong id="snake-best">0</strong></span></div>
-                <canvas id="snake-canvas" width="320" height="320" aria-label="Игровое поле Змейки"></canvas>
-                <p class="snake-modal__status" id="snake-status" aria-live="polite">Нажми «Играть», чтобы начать.</p>
-                <div class="snake-controls" aria-label="Управление змейкой">
-                    <button type="button" data-snake-direction="up" aria-label="Вверх">↑</button>
+                <div class="catch-game__guide">
+                    <img id="catch-game-guide" src="assets/images/games/catch-seeds/doctor-santa-snowflake.png" alt="" width="58" height="74">
+                    <p>Лови семечки и золотые звёзды, уворачивайся от праздничных «фу-бяк» и собирай комбо.</p>
+                </div>
+                <div class="catch-game__tutorial" id="catch-game-tutorial">
+                    <div class="catch-game__tutorial-art">
+                        <img id="catch-game-tutorial-image" src="assets/images/games/catch-seeds/basket.png" alt="">
+                    </div>
                     <div>
-                        <button type="button" data-snake-direction="left" aria-label="Влево">←</button>
-                        <button type="button" data-snake-direction="down" aria-label="Вниз">↓</button>
-                        <button type="button" data-snake-direction="right" aria-label="Вправо">→</button>
+                        <p class="catch-game__tutorial-step" id="catch-game-tutorial-step">Шаг 1 из 4</p>
+                        <h3 id="catch-game-tutorial-title">Двигай корзинку</h3>
+                        <p id="catch-game-tutorial-text">Используй стрелки на клавиатуре, кнопки внизу поля или свайп по игровому экрану.</p>
+                    </div>
+                    <button type="button" id="catch-game-tutorial-next" class="btn btn--primary">Дальше</button>
+                </div>
+                <div class="catch-game__score">
+                    <span>Очки: <strong id="catch-game-score">0</strong></span>
+                    <span>Жизни: <strong id="catch-game-lives">3</strong></span>
+                    <span>Комбо: <strong id="catch-game-combo">0</strong></span>
+                    <span>Уровень: <strong id="catch-game-level">1</strong></span>
+                    <span>Рекорд: <strong id="catch-game-best">0</strong></span>
+                </div>
+                <div class="catch-game__level-progress">
+                    <div class="catch-game__level-progress-label">
+                        <span>До следующего уровня</span>
+                        <strong id="catch-game-level-progress-label">0/10</strong>
+                    </div>
+                    <div class="catch-game__level-progress-track" role="progressbar" aria-label="Прогресс до следующего уровня" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0">
+                        <span id="catch-game-level-progress"></span>
                     </div>
                 </div>
-                <button id="snake-start" class="btn btn--primary snake-modal__start" type="button">Играть</button>
+                <canvas id="catch-game-canvas" width="360" height="540" aria-label="Игровое поле: лови семечки и золотые звёзды, уворачивайся от фу-бяк"></canvas>
+                <p class="catch-game__status" id="catch-game-status" aria-live="polite">Двигай корзинку кнопками, стрелками или свайпом. Нажми «Играть», чтобы начать.</p>
+                <div class="catch-game__controls" aria-label="Управление корзинкой">
+                    <button type="button" data-catch-game-move="-1" aria-label="Двинуть корзинку влево"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg></button>
+                    <button type="button" data-catch-game-move="1" aria-label="Двинуть корзинку вправо"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+                </div>
+                <button id="catch-game-start" class="btn btn--primary catch-game__start" type="button" hidden>Играть</button>
             </div>
         </section>
-    <!-- Бот -->
-    <div class="bot-modal" id="bot-modal" role="dialog" aria-label="Чат с Доктором ДарСан" aria-modal="false">
-        <div class="bot-header">
-            <div><h4>Доктор ДарСан</h4><span>Помощник Dr. DarSun</span></div>
-            <button id="bot-close" type="button" aria-label="Закрыть чат">×</button>
-        </div>
-        <div class="bot-messages" id="chat-messages" aria-live="polite" aria-relevant="additions">
-            <div class="msg-wrapper bot">
-                <div class="msg">Здравствуйте! Я Доктор. Чем помочь?</div>
+        <section class="bot-modal" id="site-assistant-modal" data-site-assistant data-context="site" role="dialog" aria-label="Чат с Доктором ДарСан" aria-hidden="true" inert>
+            <div class="bot-header">
+                <div class="bot-header__identity">
+                    <span class="bot-header__avatar" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m12 3 2.1 6.1L20 11l-5.9 2.1L12 19l-2.1-5.9L4 11l5.9-1.9L12 3Z"/><path d="m19 15 .8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15Z"/></svg></span>
+                    <div><h4>Доктор ДарСан</h4><span>Помощник Dr. DarSun</span></div>
+                </div>
+                <button type="button" aria-label="Закрыть чат" data-assistant-close><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
             </div>
-        </div>
-        <div style="padding:15px; display:flex; gap:8px; align-items:center;">
-            <button id="stickers-btn" class="chat-tool" type="button" aria-label="Открыть стикеры" aria-expanded="false">☺</button>
-            <input type="text" id="chat-input" maxlength="1200" placeholder="Спросить Доктора…" aria-label="Сообщение для помощника">
-            <button id="mic-btn" class="chat-tool" type="button" aria-label="Голосовой ввод">♩</button>
-            <button id="chat-send" type="button" aria-label="Отправить сообщение">→</button>
-        </div>
-        <div id="stickers-panel" class="stickers-panel"></div>
-    </div>
-
-<script type="module" src="js/main.js"></script>
-<script type="module" src="js/hero-scene.js"></script>
-<script type="module" src="js/snake-game.js"></script>
-<script type="module" src="js/chat.js"></script>
-<script type="module" src="js/public-telegram-bots.js"></script>
-<script src="js/burger.js"></script>
-        <script type="module" src="js/auth-header.js"></script>
-            <script src="js/preloader.js"></script>
-    <script src="js/site-status.js"></script>
+            <div class="bot-messages" data-assistant-messages aria-live="polite" aria-relevant="additions">
+                <div class="msg-wrapper bot" data-sender="bot" data-text="Здравствуйте! Я Доктор. Чем помочь?">
+                    <div class="msg">Здравствуйте! Я Доктор. Чем помочь?</div>
+                </div>
+            </div>
+            <div class="assistant-suggestions" data-assistant-suggestions aria-label="Популярные вопросы"></div>
+            <form class="chat-composer" data-assistant-form>
+                <button class="chat-tool" type="button" aria-label="Открыть стикеры" aria-expanded="false" data-assistant-stickers><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M8 10h.01M16 10h.01M8 14c1 1.3 2.3 2 4 2s3-.7 4-2"/></svg></button>
+                <input type="text" maxlength="1200" placeholder="Спросить Доктора…" aria-label="Сообщение для помощника" data-assistant-input required>
+                <button class="chat-tool" type="button" aria-label="Голосовой ввод. Удерживайте и говорите; запись отправится в Cloudflare" title="Короткая запись отправится в Cloudflare для распознавания и появится в поле" aria-pressed="false" data-assistant-voice><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21m-4 0h8"/></svg></button>
+                <button class="chat-tool assistant-stop-button" type="button" aria-label="Остановить ответ" title="Остановить ответ" data-assistant-stop hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg></button>
+                <button type="submit" aria-label="Отправить сообщение" data-assistant-send><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button>
+            </form>
+            <div class="stickers-panel" data-assistant-stickers-panel></div>
+        </section>
+<script type="module" src="js/main.js?v=restored-home-1"></script>
+<script type="module" src="js/hero-scene.js?v=restored-home-1"></script>
+<script type="module" src="js/home-hero.js?v=winter-vibe-1"></script>
+<script type="module" src="js/new-year-comic.js?v=winter-vibe-1"></script>
+<script type="module" src="js/seed-cartoon.js?v=winter-vibe-1"></script>
+<script type="module" src="js/new-year-menu-picker.js?v=winter-vibe-1"></script>
+<script type="module" src="js/catch-seeds-game.js?v=winter-vibe-1"></script>
+<script type="module" src="js/site-assistant.js?v=assistant-chat-style-3"></script>
+<script type="module" src="js/oil-finder.js"></script>
+<script type="module" src="js/kitchen-mode.js?v=kitchen-hummus-1"></script>
+<script src="js/burger.js?v=production-nav-2"></script>
+        <script type="module" src="js/auth-header.js?v=site-auth-2"></script>
+            <script src="js/preloader.js?v=asset-load-optimization-1"></script>
+    <script src="js/site-status.js?v=site-status-4"></script>
+    <script type="module" src="js/temporary-payment-notice.js?v=payment-ready-1"></script>
     </body>
     </html>

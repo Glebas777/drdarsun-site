@@ -1,5 +1,5 @@
 const express = require('express');
-const fetch = (...args) => import('node-fetch').then(({ default: fetch }) => fetch(...args));
+const fetch = (...args) => globalThis.fetch(...args);
 
 const AUTH_RETURN_URL = 'https://drdarsun.ru/auth/confirm.html';
 const LOGIN_ERROR_URL = 'https://drdarsun.ru/login.html';

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="description" content="Защищённый вход в рабочую панель производства Dr. DarSun.">
+    <title>Вход для производства | Dr. DarSun</title>
+    <link rel="stylesheet" href="css/base.css?v=site-garland-2">
+    <link rel="stylesheet" href="css/factory.css?v=production-workflow-1">
+</head>
+<body>
+    <main class="factory-auth">
+        <a class="factory-back" href="index.html">← Dr. DarSun</a>
+        <form class="factory-auth__card" id="factory-login-form">
+            <p class="eyebrow">РАБОЧИЙ АККАУНТ</p>
+            <h1>Вход для производства</h1>
+            <p>Используйте выданный рабочий аккаунт. В этой панели доступны только задания вашего завода; контактов и адресов покупателей здесь нет.</p>
+            <label for="factory-email">Почта</label>
+            <input id="factory-email" name="email" type="email" autocomplete="username" required maxlength="254">
+            <label for="factory-password">Пароль</label>
+            <input id="factory-password" name="password" type="password" autocomplete="current-password" required maxlength="128">
+            <p class="factory-auth__error" id="factory-login-error" role="alert" hidden></p>
+            <button class="btn btn--primary" type="submit">Войти в панель</button>
+        </form>
+    </main>
+    <script type="module" src="js/factory-login.js?v=site-auth-2"></script>
+</body>
+</html>

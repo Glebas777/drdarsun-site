@@ -20,8 +20,8 @@
     /* Сама карточка */
     .auth-box {
         padding: 24px 20px;
-        border-radius: 24px;
-        box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        border-radius: 14px;
+        box-shadow: 0 2px 8px rgba(31, 54, 35, 0.08);
     }
 
     /* Логотип */
@@ -110,10 +110,16 @@
 
 @media (max-width: 768px) {
     .auth-container { padding: 10px; margin-top: 10px; margin-bottom: 112px; }
-    .auth-box { padding: 20px 15px; border-radius: 16px; }
+    .auth-box { padding: 20px 15px; }
     .input-group input { font-size: 16px; padding: 12px; }
     .btn { padding: 14px; font-size: 16px; }
     .social-btn { padding: 12px; font-size: 14px; }
     .login-extra-links { gap: 10px; }
-    .login-extra-links a { font-size: 14px; padding: 10px; background: rgba(255,255,255,0.05); border-radius: 8px; }
+    .login-extra-links a,
+    .login-extra-links button.auth-inline-link {
+        font-size: 14px;
+        padding: 10px;
+        background: rgba(255,255,255,0.05);
+        border-radius: 8px;
+    }
 }

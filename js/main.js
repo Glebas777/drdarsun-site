@@ -1,5 +1,4 @@
 const themeToggle = document.getElementById('theme-toggle');
-const heroVideo = document.getElementById('hero-video');
 
 const moonIcon = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>';
 const sunIcon = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="5"></circle><path d="M12 1v2m0 18v2M4.22 4.22l1.42 1.42m12.72 12.72 1.42 1.42M1 12h2m18 0h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path></svg>';
@@ -9,15 +8,6 @@ function updateTheme(isDark) {
         themeToggle.innerHTML = isDark ? sunIcon : moonIcon;
         themeToggle.setAttribute('aria-label', isDark ? 'Включить светлую тему' : 'Включить тёмную тему');
         themeToggle.setAttribute('aria-pressed', String(isDark));
-    }
-
-    if (heroVideo) {
-        const nextSource = isDark ? 'assets/videos/маслотёмное.mp4' : 'assets/videos/маслосветлое.mp4';
-        if (!heroVideo.currentSrc.endsWith(encodeURI(nextSource)) && !heroVideo.src.endsWith(nextSource)) {
-            heroVideo.src = nextSource;
-            heroVideo.load();
-            heroVideo.play().catch(() => {});
-        }
     }
 }
 
@@ -61,6 +51,18 @@ if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-mot
     revealItems.forEach(item => item.classList.add('is-visible'));
 }
 
+const holidayAnimationScenes = document.querySelectorAll('.new-year-site-strip');
+if ('IntersectionObserver' in window) {
+    const holidayAnimationObserver = new IntersectionObserver(entries => {
+        entries.forEach(({ target, isIntersecting }) => {
+            target.classList.toggle('is-in-view', isIntersecting);
+        });
+    }, { rootMargin: '120px' });
+    holidayAnimationScenes.forEach(scene => holidayAnimationObserver.observe(scene));
+} else {
+    holidayAnimationScenes.forEach(scene => scene.classList.add('is-in-view'));
+}
+
 window.showToast = function(message, type = 'success', durationMs = 3500) {
     let container = document.querySelector('.toast-container');
     if (!container) {
@@ -82,3 +84,11 @@ window.showToast = function(message, type = 'success', durationMs = 3500) {
     }, Math.max(1000, durationMs));
     return toast;
 };
+
+if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+    window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/sw.js').catch(error => {
+            console.warn('Service worker registration failed:', error);
+        });
+    }, { once: true });
+}

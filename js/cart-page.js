@@ -1,10 +1,218 @@
-import { supabase } from './supabase-client.js';
-import { updateCartCount } from './cart.js';
+import { supabase } from './supabase-client.js?v=site-auth-2';
+import {
+    getFulfillmentFlags,
+    initializeCartSync,
+    persistCartToAccount,
+    updateCartCount
+} from './cart.js?v=cart-sync-1';
 
 const cartItems = document.getElementById('cart-items');
 const checkoutButton = document.getElementById('checkout-btn');
 const checkoutForm = document.getElementById('checkout-form');
+const copyCartButton = document.getElementById('cart-copy-list');
 const currency = new Intl.NumberFormat('ru-RU');
+const paymentHelp = document.getElementById('checkout-payment-help');
+const fulfillmentNote = document.getElementById('cart-fulfillment-note');
+const checkoutStatus = document.getElementById('checkout-status');
+const checkoutStatusActions = document.getElementById('checkout-status-actions');
+const checkoutRetryButton = document.getElementById('checkout-retry');
+const paymentChoices = [...document.querySelectorAll('input[name="payment_method"]')];
+let availablePaymentMethods = new Set();
+let orderOptionsLoaded = false;
+let orderOptionsFailed = false;
+let cartFulfillmentVerified = false;
+let cartFulfillmentFailed = false;
+let activeRequestId = null;
+const checkoutRequestStorageKey = 'darsun_pending_checkout_request';
+if (checkoutButton) checkoutButton.disabled = true;
+
+function getCheckoutRequestId() {
+    if (activeRequestId) return activeRequestId;
+    try {
+        const storedId = sessionStorage.getItem(checkoutRequestStorageKey);
+        if (/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(storedId || '')) {
+            activeRequestId = storedId;
+            return activeRequestId;
+        }
+    } catch (error) {
+        console.warn('Checkout idempotency key could not be loaded:', error);
+    }
+    activeRequestId = crypto.randomUUID();
+    try {
+        sessionStorage.setItem(checkoutRequestStorageKey, activeRequestId);
+    } catch (error) {
+        console.warn('Checkout idempotency key could not be saved:', error);
+    }
+    return activeRequestId;
+}
+
+function clearCheckoutRequestId() {
+    activeRequestId = null;
+    try {
+        sessionStorage.removeItem(checkoutRequestStorageKey);
+    } catch (error) {
+        console.warn('Checkout idempotency key could not be cleared:', error);
+    }
+}
+
+paymentChoices.forEach(choice => {
+    choice.addEventListener('change', clearCheckoutRequestId);
+});
+
+function updateCheckoutAvailability() {
+    let hasItems = false;
+    try {
+        hasItems = readCart().length > 0;
+    } catch (error) {
+        console.error('Cart could not be read while checking checkout availability:', error);
+        hasItems = true;
+    }
+
+    const canCheckout = orderOptionsLoaded &&
+        availablePaymentMethods.size > 0 &&
+        (!hasItems || cartFulfillmentVerified);
+    checkoutButton.disabled = !canCheckout;
+    checkoutButton.textContent = !orderOptionsLoaded
+        ? 'Проверяем способы заказа…'
+        : hasItems && !cartFulfillmentVerified
+            ? cartFulfillmentFailed ? 'Не удалось проверить товары' : 'Проверяем состав заказа…'
+            : availablePaymentMethods.size
+                ? 'Оформить заказ'
+                : 'Заказы временно недоступны';
+    const submitButton = checkoutForm?.querySelector('button[type="submit"]');
+    if (submitButton) {
+        submitButton.disabled = !orderOptionsLoaded || availablePaymentMethods.size === 0;
+        submitButton.textContent = availablePaymentMethods.size
+            ? 'Отправить заказ'
+            : 'Заказы временно недоступны';
+    }
+
+    const checkoutUnavailable = hasItems && (
+        cartFulfillmentFailed ||
+        (orderOptionsLoaded && availablePaymentMethods.size === 0)
+    );
+    if (checkoutStatus) {
+        checkoutStatus.hidden = !checkoutUnavailable;
+        checkoutStatusActions.hidden = !checkoutUnavailable;
+        if (checkoutUnavailable) {
+            checkoutStatus.textContent = cartFulfillmentFailed
+                ? 'Не удалось подтвердить данные товаров. Корзина сохранена; пока оформление недоступно. Напишите нам — поможем проверить заказ.'
+                : orderOptionsFailed
+                    ? 'Не удалось проверить оформление. Корзина сохранена на этом устройстве; повторите проверку или напишите нам.'
+                    : 'Приём заказов временно приостановлен. Корзина сохранена; свяжитесь с нами, если нужна помощь.';
+            checkoutRetryButton.hidden = !orderOptionsFailed || cartFulfillmentFailed;
+        }
+    }
+}
+
+async function loadOrderOptions() {
+    try {
+        const response = await fetch('https://drdarsun-site-main.layero.app/api/order-options', {
+            cache: 'no-store',
+            signal: AbortSignal.timeout(10_000)
+        });
+        const options = await response.json().catch(() => null);
+        if (!response.ok || !options || typeof options !== 'object' ||
+            !['cash', 'card', 'sbp'].every(method => typeof options[method] === 'boolean')) {
+            throw new Error(options?.error || 'Не удалось проверить доступные способы заказа.');
+        }
+        availablePaymentMethods = new Set(
+            paymentChoices
+                .filter(choice => options[choice.value] === true)
+                .map(choice => choice.value)
+        );
+        paymentChoices.forEach(choice => { choice.disabled = !availablePaymentMethods.has(choice.value); });
+        orderOptionsLoaded = true;
+        orderOptionsFailed = false;
+        document.documentElement.dataset.orderIntake = availablePaymentMethods.size ? 'active' : 'paused';
+        if (paymentHelp) {
+            const hasOnlinePayment = availablePaymentMethods.has('card') || availablePaymentMethods.has('sbp');
+            paymentHelp.textContent = hasOnlinePayment && availablePaymentMethods.has('cash')
+                ? 'Выберите онлайн-оплату на защищённой странице или оплату курьеру при получении.'
+                : hasOnlinePayment
+                    ? 'Оплата откроется на защищённой странице провайдера. Заказ перейдёт в обработку после подтверждения платежа.'
+                    : availablePaymentMethods.has('cash')
+                        ? 'Заказ будет сохранён после подтверждения. Оплата — курьеру при получении.'
+                        : 'Приём заказов временно приостановлен. Корзина сохранится на этом устройстве.';
+        }
+    } catch (error) {
+        console.error('Order availability check failed:', error);
+        availablePaymentMethods.clear();
+        orderOptionsLoaded = true;
+        orderOptionsFailed = true;
+        if (paymentHelp) paymentHelp.textContent = 'Не удалось проверить доступность оформления. Повторите проверку или свяжитесь с нами.';
+    }
+    updateCheckoutAvailability();
+}
+
+checkoutRetryButton?.addEventListener('click', async () => {
+    checkoutRetryButton.disabled = true;
+    checkoutRetryButton.textContent = 'Проверяем…';
+    await loadOrderOptions();
+    checkoutRetryButton.disabled = false;
+    checkoutRetryButton.textContent = 'Повторить проверку';
+});
+
+function updateFulfillmentNote(message) {
+    if (!fulfillmentNote) return;
+    fulfillmentNote.textContent = message;
+    fulfillmentNote.hidden = !message;
+}
+
+async function verifyCartFulfillment() {
+    let cart;
+    try {
+        cart = readCart();
+    } catch (error) {
+        cartFulfillmentVerified = false;
+        updateFulfillmentNote(error.message);
+        updateCheckoutAvailability();
+        return;
+    }
+    if (!cart.length) {
+        cartFulfillmentVerified = true;
+        cartFulfillmentFailed = false;
+        updateFulfillmentNote('');
+        updateCheckoutAvailability();
+        return;
+    }
+
+    cartFulfillmentVerified = false;
+    cartFulfillmentFailed = false;
+    updateFulfillmentNote('Проверяем, какие товары изготавливаются после заказа…');
+    updateCheckoutAvailability();
+    try {
+        const productIds = [...new Set(cart.map(item => item.id))];
+        const { data: products, error } = await supabase
+            .from('products')
+            .select('id,is_perishable,made_to_order,shelf_life_months')
+            .in('id', productIds);
+        if (error) throw error;
+        if (!Array.isArray(products) || products.length !== productIds.length) {
+            throw new Error('В корзине есть товар, для которого не удалось проверить способ изготовления.');
+        }
+
+        const fulfillmentById = new Map(products.map(product => {
+            return [String(product.id), getFulfillmentFlags(product)];
+        }));
+        const refreshedCart = cart.map(item => {
+            const fulfillment = fulfillmentById.get(item.id);
+            if (!fulfillment) throw new Error('Не удалось проверить способ изготовления одного из товаров.');
+            return { ...item, ...fulfillment };
+        });
+        await writeCart(refreshedCart);
+        cartFulfillmentVerified = true;
+        updateFulfillmentNote(refreshedCart.some(item => item.made_to_order)
+            ? 'В корзине есть товары «под заказ»: их изготовят после принятия заказа. Обычные товары из этой корзины отправим вместе с ними.'
+            : '');
+        renderCart();
+    } catch (error) {
+        console.error('Cart fulfillment lookup failed:', error);
+        cartFulfillmentFailed = true;
+        updateFulfillmentNote('');
+    }
+    updateCheckoutAvailability();
+}
 
 function showToast(message, type = 'success') {
     let container = document.querySelector('.toast-container');
@@ -45,8 +253,55 @@ function readCart() {
     ).map(item => ({ ...item, id: String(item.id), price: Number(item.price), quantity: Number(item.quantity) }));
 }
 
+async function copyCartList() {
+    let cart;
+    try {
+        cart = readCart();
+    } catch (error) {
+        showToast(error.message, 'error');
+        return;
+    }
+    if (!cart.length) {
+        showToast('Корзина пуста — нечего копировать.', 'error');
+        return;
+    }
+
+    const lines = cart.map(item =>
+        `• ${item.name} × ${item.quantity} — ${currency.format(item.price * item.quantity)} ₽`
+    );
+    const total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+    const text = `Список покупок Dr. DarSun\n${lines.join('\n')}\nИтого: ${currency.format(total)} ₽`;
+    try {
+        if (navigator.clipboard?.writeText) {
+            await navigator.clipboard.writeText(text);
+        } else {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.setAttribute('readonly', '');
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            let copied = false;
+            try {
+                textarea.select();
+                copied = document.execCommand('copy');
+            } finally {
+                textarea.remove();
+            }
+            if (!copied) throw new Error('Clipboard copy was rejected.');
+        }
+        showToast('Список корзины скопирован.');
+    } catch (error) {
+        console.error('Cart list could not be copied:', error);
+        showToast('Не удалось скопировать список. Проверьте разрешение на буфер обмена.', 'error');
+    }
+}
+
+copyCartButton?.addEventListener('click', copyCartList);
+
 function writeCart(cart) {
     localStorage.setItem('cart', JSON.stringify(cart));
+    return persistCartToAccount(cart);
 }
 
 function setImageSource(image, source) {
@@ -90,7 +345,16 @@ function createCartItem(item) {
     const price = document.createElement('p');
     price.className = 'cart-item__price';
     price.textContent = `${currency.format(item.price)} ₽`;
-    info.append(name, price);
+    if (item.made_to_order === true || item.is_perishable === true) {
+        const fulfillment = document.createElement('p');
+        fulfillment.className = 'cart-item__fulfillment';
+        fulfillment.textContent = item.is_perishable === true
+            ? 'Скоропортящийся продукт · изготовим после заказа'
+            : 'Изготовим после заказа';
+        info.append(name, fulfillment, price);
+    } else {
+        info.append(name, price);
+    }
 
     const quantity = document.createElement('div');
     quantity.className = 'cart-item__qty';
@@ -130,6 +394,7 @@ function renderCart() {
         cart = readCart();
     } catch (error) {
         cartItems.replaceChildren();
+        if (copyCartButton) copyCartButton.disabled = true;
         const message = document.createElement('p');
         message.className = 'cart-empty';
         message.textContent = error.message;
@@ -140,9 +405,11 @@ function renderCart() {
     }
 
     const empty = cart.length === 0;
+    if (copyCartButton) copyCartButton.disabled = empty;
     cartItems.replaceChildren();
     checkoutButton.hidden = empty;
     if (empty) {
+        updateFulfillmentNote('');
         const state = document.createElement('section');
         state.className = 'cart-empty';
         const title = document.createElement('h2');
@@ -159,13 +426,14 @@ function renderCart() {
     } else {
         cartItems.append(...cart.map(createCartItem));
     }
+    updateCheckoutAvailability();
 
     const total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
     document.getElementById('sum-subtotal').textContent = `${currency.format(total)} ₽`;
     document.getElementById('sum-total').textContent = `${currency.format(total)} ₽`;
 }
 
-cartItems?.addEventListener('click', (event) => {
+cartItems?.addEventListener('click', async (event) => {
     const button = event.target.closest('button[data-cart-action]');
     if (!button) return;
     const { cartAction, itemId } = button.dataset;
@@ -183,8 +451,10 @@ cartItems?.addEventListener('click', (event) => {
     else if (cartAction === 'decrease') item.quantity -= 1;
     if (cartAction === 'remove' || item.quantity <= 0) cart = cart.filter(entry => entry.id !== itemId);
     try {
-        writeCart(cart);
+        await writeCart(cart);
         renderCart();
+        await verifyCartFulfillment();
+        loadOrderOptions();
     } catch (error) {
         console.error('Cart update failed:', error);
         showToast('Не удалось сохранить корзину.', 'error');
@@ -192,6 +462,8 @@ cartItems?.addEventListener('click', (event) => {
 });
 
 checkoutButton?.addEventListener('click', async () => {
+    if (!availablePaymentMethods.size) return showToast('Оформление заказов сейчас недоступно.', 'error');
+    if (!cartFulfillmentVerified) return showToast('Сначала дождитесь проверки состава заказа.', 'error');
     let cart;
     try {
         cart = readCart();
@@ -230,10 +502,16 @@ checkoutButton?.addEventListener('click', async () => {
 checkoutForm?.addEventListener('submit', async (event) => {
     event.preventDefault();
     if (!checkoutForm.reportValidity()) return;
+    if (!cartFulfillmentVerified) return showToast('Не удалось проверить способ изготовления товаров. Обновите страницу.', 'error');
+    const paymentMethod = checkoutForm.querySelector('input[name="payment_method"]:checked')?.value;
+    if (!paymentMethod || !availablePaymentMethods.has(paymentMethod)) {
+        return showToast('Выберите один из доступных способов оплаты.', 'error');
+    }
 
     const submitButton = checkoutForm.querySelector('button[type="submit"]');
     submitButton.disabled = true;
     submitButton.textContent = 'Отправляем…';
+    paymentChoices.forEach(choice => { choice.disabled = true; });
     try {
         const { data: { session }, error: sessionError } = await supabase.auth.getSession();
         if (sessionError) throw new Error('Не удалось проверить вход. Обновите страницу и попробуйте снова.');
@@ -242,6 +520,7 @@ checkoutForm?.addEventListener('submit', async (event) => {
             return;
         }
 
+        const requestId = getCheckoutRequestId();
         const orderResponse = await fetch('https://drdarsun-site-main.layero.app/api/orders', {
             method: 'POST',
             headers: {
@@ -250,24 +529,50 @@ checkoutForm?.addEventListener('submit', async (event) => {
             },
             body: JSON.stringify({
                 customer_name: document.getElementById('order-name').value.trim(),
+                customer_phone: document.getElementById('order-phone').value.trim(),
                 delivery_address: document.getElementById('order-address').value.trim(),
+                payment_method: paymentMethod,
+                request_id: requestId,
                 items: readCart().map(item => ({ id: item.id, quantity: item.quantity }))
             })
         });
         const result = await orderResponse.json().catch(() => null);
-        if (!orderResponse.ok) throw new Error(result?.error || 'Не удалось отправить заказ. Попробуйте позже.');
+        if (!orderResponse.ok) {
+            const orderError = new Error(result?.error || 'Не удалось отправить заказ. Попробуйте позже.');
+            orderError.code = result?.code;
+            throw orderError;
+        }
         if (!result?.order?.id) throw new Error('Заказ не подтверждён сервером. Проверьте раздел заказов профиля.');
 
-        localStorage.removeItem('cart');
+        const orderPaymentMethod = result.order.payment_method || paymentMethod;
+        if (orderPaymentMethod !== 'cash') {
+            if (result.payment_status === 'succeeded') {
+                await writeCart([]);
+                renderCart();
+                loadOrderOptions();
+                verifyCartFulfillment();
+                await updateCartCount();
+                clearCheckoutRequestId();
+                window.location.replace(`payment-success.html?order_id=${encodeURIComponent(result.order.id)}`);
+                return;
+            }
+            if (typeof result.confirmation_url === 'string' && result.confirmation_url.startsWith('https://')) {
+                window.location.assign(result.confirmation_url);
+                return;
+            }
+            throw new Error('Платёжная ссылка не получена. Заказ сохранён; проверьте его в профиле.');
+        }
+        await writeCart([]);
         renderCart();
         await updateCartCount();
+        clearCheckoutRequestId();
         const confirmation = document.createElement('section');
         confirmation.className = 'order-confirmation';
         confirmation.setAttribute('role', 'status');
         const title = document.createElement('h2');
-        title.textContent = 'Заявка на заказ отправлена';
+        title.textContent = 'Заказ оформлен';
         const message = document.createElement('p');
-        message.textContent = `Заказ №${result.order.id} сохранён в профиле. Наличие, доставку и способ оплаты можно уточнить через поддержку.`;
+        message.textContent = `Заказ №${result.order.id} сохранён. Оплатите курьеру при получении.`;
         const link = document.createElement('a');
         link.className = 'btn btn--primary';
         link.href = 'profile.html';
@@ -278,14 +583,23 @@ checkoutForm?.addEventListener('submit', async (event) => {
         checkoutForm.hidden = true;
     } catch (error) {
         console.error('Order submission failed:', error);
+        if (['PAYMENT_CREATION_FAILED', 'CHECKOUT_REQUEST_CONFLICT'].includes(error.code)) {
+            clearCheckoutRequestId();
+        }
         showToast(error.message || 'Не удалось отправить заказ. Попробуйте позже.', 'error');
     } finally {
         submitButton.disabled = false;
         submitButton.textContent = 'Отправить заказ';
+        paymentChoices.forEach(choice => {
+            choice.disabled = !availablePaymentMethods.has(choice.value);
+        });
     }
 });
 
-renderCart();
+initializeCartSync().then(async () => {
+    renderCart();
+    await Promise.all([verifyCartFulfillment(), loadOrderOptions()]);
+});
 
 supabase.auth.getSession().then(({ data, error }) => {
     if (error) {

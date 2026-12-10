@@ -1,0 +1,148 @@
+.payment-notice[hidden],
+.payment-notice__reopen[hidden] {
+    display: none;
+}
+
+.payment-notice {
+    position: relative;
+    z-index: 9999;
+    display: flex;
+    width: min(620px, calc(100% - 28px));
+    align-items: flex-start;
+    gap: 16px;
+    margin: 10px auto 0;
+    padding: 18px 18px 17px 20px;
+    border: 1px solid rgba(212, 175, 55, .55);
+    border-radius: 20px;
+    background: var(--bg-card, #fffdf5);
+    color: var(--text-main, #203323);
+    box-shadow: 0 16px 48px rgba(13, 35, 18, .2);
+}
+
+.payment-notice__message {
+    flex: 1;
+    min-width: 0;
+}
+
+.payment-notice__message strong {
+    display: block;
+    margin-bottom: 5px;
+    color: var(--accent-green, #214b29);
+    font-size: 15px;
+}
+
+.dark-theme .payment-notice__message strong {
+    color: var(--accent-gold, #d4af37);
+}
+
+.payment-notice__message p {
+    margin: 0;
+    color: var(--text-muted, #566256);
+    font-size: 13px;
+    line-height: 1.55;
+}
+
+.payment-notice__message a {
+    display: inline-block;
+    margin-top: 8px;
+    color: var(--accent-green, #214b29);
+    font-size: 12px;
+    font-weight: 700;
+    text-underline-offset: 3px;
+}
+
+.dark-theme .payment-notice__message a {
+    color: var(--accent-gold, #d4af37);
+}
+
+.payment-notice__hide,
+.payment-notice__reopen {
+    border: 1px solid color-mix(in srgb, var(--accent-gold, #d4af37) 65%, transparent);
+    background: var(--bg-card, #fffdf5);
+    color: var(--text-main, #203323);
+    cursor: pointer;
+    font: inherit;
+}
+
+.payment-notice__hide {
+    display: grid;
+    width: 34px;
+    height: 34px;
+    flex: 0 0 auto;
+    place-items: center;
+    border-radius: 50%;
+}
+.payment-notice__hide svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.8; }
+
+.payment-notice__reopen {
+    position: relative;
+    z-index: 9999;
+    display: grid;
+    width: fit-content;
+    min-width: 0;
+    min-height: 36px;
+    justify-items: center;
+    align-content: center;
+    gap: 0;
+    margin: 8px auto 0;
+    padding: 7px 14px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--accent-green, #214b29) 8%, var(--bg-card, #fffdf5));
+    color: var(--accent-green, #214b29);
+    font-size: 11px;
+    font-weight: 700;
+    box-shadow: none;
+}
+
+.payment-notice__reopen svg,
+.payment-notice__reopen img {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+    height: 24px;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 2;
+    animation: payment-icon-in .32s ease-out both;
+}
+
+.payment-notice__reopen span {
+    max-width: none;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.payment-notice__hide:focus-visible,
+.payment-notice__reopen:focus-visible {
+    outline: 3px solid var(--accent-gold, #d4af37);
+    outline-offset: 3px;
+}
+
+@media (max-width: 768px) {
+    .payment-notice {
+        width: min(620px, calc(100% - 24px));
+        z-index: auto;
+    }
+
+    .payment-notice__reopen {
+        min-height: 36px;
+    }
+}
+
+@media (max-width: 560px) {
+    .payment-notice {
+        gap: 10px;
+        padding: 14px;
+    }
+
+    .payment-notice__message strong { font-size: 14px; }
+    .payment-notice__message p { font-size: 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .payment-notice__reopen,
+    .payment-notice__reopen svg { animation: none; }
+}

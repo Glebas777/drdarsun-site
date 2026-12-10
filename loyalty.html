@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="Идеи бонусной программы Dr. DarSun: бонусы за покупки, наборы масел и акции. Условия программы пока прорабатываются.">
+    <title>Бонусная программа | Dr. DarSun</title>
+    <link rel="stylesheet" href="css/base.css?v=site-garland-2">
+    <link rel="stylesheet" href="css/loyalty.css?v=loyalty-ux-1">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<header class="header">
+    <div class="container header__inner">
+        <a href="index.html" class="logo"><img src="assets/images/banner.png" alt="Dr. DarSun"></a>
+        <nav class="nav" aria-label="Основная навигация">
+            <a href="index.html">Главная</a>
+            <a href="catalog.html">Каталог</a>
+            <a href="about.html">О нас</a>
+            <a href="delivery.html">Доставка</a>
+        </nav>
+        <div class="header__actions">
+            <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Переключить тему"></button>
+            <a href="cart.html" class="icon-btn" aria-label="Корзина"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 11.2a2 2 0 0 0 2 1.6h8.5a2 2 0 0 0 1.9-1.5L21 8H6"/><circle cx="10" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg></a>
+            <div id="auth-buttons"></div>
+            <button class="burger" id="burger-btn" type="button" aria-label="Открыть меню"><span></span><span></span><span></span></button>
+        </div>
+    </div>
+    <nav class="mobile-menu" id="mobile-menu" aria-label="Мобильная навигация">
+        <button class="mobile-close" id="mobile-close-btn" type="button" aria-label="Закрыть меню"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+        <a href="index.html">Главная</a><a href="catalog.html">Каталог</a><a href="about.html">О нас</a><a href="delivery.html">Доставка</a>
+    </nav>
+</header>
+<main class="loyalty-page">
+    <section class="loyalty-hero container">
+        <p class="eyebrow">ИДЕИ ДЛЯ ПОСТОЯННЫХ ПОКУПАТЕЛЕЙ</p>
+        <h1>Больше поводов<br><span>попробовать новое</span></h1>
+        <p>Прорабатываем понятную бонусную программу. Ниже — направления, которые рассматриваем; это пока не действующие скидки или обещание начислить бонусы.</p>
+        <span class="loyalty-status">Условия уточняются · покупки пока без бонусов</span>
+    </section>
+    <section class="loyalty-ideas container" aria-label="Предлагаемые механики">
+        <article class="loyalty-card">
+            <span class="loyalty-card__number">01</span>
+            <h2>Бонусы за покупки</h2>
+            <p>Начислять часть суммы заказа в бонусных рублях после получения заказа, а списывать их при следующей покупке.</p>
+            <p class="loyalty-card__guard">До запуска нужно определить процент начисления, срок действия, лимит оплаты и правила возврата.</p>
+        </article>
+        <article class="loyalty-card">
+            <span class="loyalty-card__number">02</span>
+            <h2>Наборы «масло + ещё один продукт»</h2>
+            <p>Собирать готовые наборы — например, масло и урбеч — с заранее видимой общей ценой вместо скрытой скидки в корзине.</p>
+            <p class="loyalty-card__guard">Состав, остатки и выгода должны быть проверены перед публикацией каждой акции.</p>
+        </article>
+        <article class="loyalty-card">
+            <span class="loyalty-card__number">03</span>
+            <h2>«2 по цене 1» — только на выбранные позиции</h2>
+            <p>Проводить ограниченные акции для конкретного товара или набора, с датами, количеством и полными условиями на странице.</p>
+            <p class="loyalty-card__guard">Не запускать автоматически: сначала подтвердить себестоимость, запасы и совместимость с другими скидками.</p>
+        </article>
+        <article class="loyalty-card">
+            <span class="loyalty-card__number">04</span>
+            <h2>Подарок к знакомству</h2>
+            <p>Предлагать пробник или небольшой товар за знакомство с новой категорией либо за повторный заказ.</p>
+            <p class="loyalty-card__guard">Указать, кому доступен подарок, пока он есть в наличии, и что происходит при отмене заказа.</p>
+        </article>
+    </section>
+    <section class="loyalty-principles container">
+        <div>
+            <p class="eyebrow">БЕЗ МЕЛКОГО ШРИФТА</p>
+            <h2>Сначала ясные правила,<br>потом бонусы</h2>
+        </div>
+        <ul>
+            <li>В корзине заранее видны итоговая цена и применённая акция.</li>
+            <li>Бонусы начисляются только после подтверждённого заказа и возвраты учитываются.</li>
+            <li>Даты, товары-участники и ограничения публикуются до начала акции.</li>
+            <li>Промоакции не суммируются, если прямо не сказано обратное.</li>
+        </ul>
+    </section>
+    <div class="loyalty-cta container"><p>Пока можно выбрать продукты по вкусу и составу.</p><a class="btn btn--primary" href="catalog.html">Открыть каталог →</a></div>
+</main>
+<footer class="footer"><div class="container footer__inner"><div class="footer__col"><strong>Dr. DarSun</strong><p class="footer__desc">Растительные масла и продукты из семян. Сделано с душой.</p></div><div class="footer__col"><h4>Покупателям</h4><a href="catalog.html">Каталог</a><a href="oil-catalog.html">Энциклопедия продуктов</a><a href="loyalty.html" aria-current="page">Бонусная программа</a><a href="delivery.html">Доставка</a></div><div class="footer__col"><h4>Контакты</h4><a href="mailto:drdarsunhelper@gmail.com">drdarsunhelper@gmail.com</a></div></div></footer>
+<script src="js/main.js"></script>
+<script src="js/burger.js"></script>
+<script type="module" src="js/auth-header.js?v=site-auth-2"></script>
+</body>
+</html>

@@ -13,7 +13,7 @@
     }
 
     function start() {
-        const launchers = [...document.querySelectorAll('.chat-launcher, .snake-launcher, .music-player__toggle')]
+        const launchers = [...document.querySelectorAll('.chat-launcher, .catch-game-launcher, .music-player__toggle')]
             .filter(element => !element.closest('.floating-controls'));
         if (launchers.length < 2) return;
 
@@ -21,7 +21,7 @@
         tray.className = 'floating-controls';
         tray.setAttribute('aria-label', 'Быстрые действия');
         tray.dataset.open = 'false';
-        tray.innerHTML = '<button class="floating-controls__toggle" type="button" aria-label="Открыть быстрые действия" aria-expanded="false"><span aria-hidden="true">←</span></button><div class="floating-controls__items"></div>';
+        tray.innerHTML = '<button class="floating-controls__toggle" type="button" aria-label="Открыть быстрые действия" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18 15 12 9 6"/></svg></button><div class="floating-controls__items"></div>';
         document.body.appendChild(tray);
 
         const items = tray.querySelector('.floating-controls__items');
@@ -62,7 +62,7 @@
         if (!document.querySelector('.floating-controls')) {
             const observer = new MutationObserver(() => {
                 if (document.querySelector('.floating-controls')) observer.disconnect();
-                else if (document.querySelectorAll('.chat-launcher, .snake-launcher, .music-player__toggle').length >= 2) {
+                else if (document.querySelectorAll('.chat-launcher, .catch-game-launcher, .music-player__toggle').length >= 2) {
                     start();
                     if (document.querySelector('.floating-controls')) observer.disconnect();
                 }

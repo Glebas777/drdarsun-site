@@ -1,4 +1,4 @@
-import { supabase } from './supabase-client.js';
+import { supabase } from './supabase-client.js?v=site-auth-2';
 
 const API_URL = 'https://drdarsun-site-main.layero.app/api/qr-login';
 const QR_PREFIX = 'drdarsun-qr-login:';

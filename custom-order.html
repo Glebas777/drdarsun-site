@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="Создайте индивидуальную смесь масел Dr. DarSun. Состав и цену согласуем до оплаты аванса.">
+    <title>Соберите свою смесь | Dr. DarSun</title>
+    <link rel="stylesheet" href="css/base.css?v=site-garland-2">
+    <link rel="stylesheet" href="css/custom-order.css?v=custom-order-ux-1">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+</head>
+<body>
+    <header class="header">
+        <div class="container header__inner">
+            <a href="index.html" class="logo"><img src="assets/images/banner.png" alt="Dr. DarSun"></a>
+            <nav class="nav" aria-label="Основная навигация">
+                <a href="index.html">Главная</a>
+                <a href="catalog.html">Каталог</a>
+                <a href="oil-catalog.html">Энциклопедия</a>
+                <a href="delivery.html">Доставка</a>
+            </nav>
+            <div class="header__actions">
+                <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Переключить тему"></button>
+                <a href="cart.html" class="icon-btn" aria-label="Корзина"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 11.2a2 2 0 0 0 2 1.6h8.5a2 2 0 0 0 1.9-1.5L21 8H6"/><circle cx="10" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg></a>
+                <div id="auth-buttons"></div>
+                <button class="burger" id="burger-btn" type="button" aria-label="Открыть меню"><span></span><span></span><span></span></button>
+            </div>
+        </div>
+        <nav class="mobile-menu" id="mobile-menu" aria-label="Мобильная навигация">
+            <a href="index.html">Главная</a>
+            <a href="catalog.html">Каталог</a>
+            <a href="oil-catalog.html">Энциклопедия</a>
+            <a href="delivery.html">Доставка</a>
+        </nav>
+    </header>
+
+    <main class="container custom-order-page">
+        <a class="custom-order-back" href="catalog.html">← Каталог</a>
+        <section class="custom-order-intro">
+            <p class="eyebrow">ВАША ИДЕЯ · НАША МАСТЕРСКАЯ</p>
+            <h1>Соберите свою смесь</h1>
+            <p>Выберите масла и их доли. Сначала мы проверим, можно ли приготовить такую смесь, и пришлём точную цену. Аванс — только после вашего согласия.</p>
+            <div class="custom-order-steps" aria-label="Как проходит заказ">
+                <span><b>01</b> Состав</span>
+                <span><b>02</b> Согласование</span>
+                <span><b>03</b> Аванс 30%</span>
+            </div>
+        </section>
+
+        <section class="custom-order-card" aria-labelledby="blend-builder-title">
+            <div class="custom-order-card__heading">
+                <div>
+                    <p class="eyebrow">ИНДИВИДУАЛЬНЫЙ ЗАКАЗ</p>
+                    <h2 id="blend-builder-title">Состав смеси</h2>
+                </div>
+                <span class="custom-order-count" id="blend-count">0 / 4 масел</span>
+            </div>
+            <div class="custom-order-status" id="blend-status" role="status" aria-live="polite">Проверяем наличие масел…</div>
+
+            <form id="custom-blend-form" hidden>
+                <div class="blend-rows" id="blend-rows"></div>
+                <div class="blend-total" id="blend-total" aria-live="polite">
+                    <span>Доля смеси</span>
+                    <strong><span id="blend-total-value">100</span>%</strong>
+                </div>
+                <button class="custom-order-add" id="blend-add" type="button">＋ Добавить масло</button>
+                <p class="custom-order-hint">Нужно выбрать от 2 до 4 разных масел, не меньше 2% на каждое. Сумма долей должна составлять ровно 100%.</p>
+
+                <fieldset class="custom-order-details">
+                    <legend>Доставка и связь</legend>
+                    <label for="blend-name">Ваше имя</label>
+                    <input id="blend-name" name="customer_name" autocomplete="name" required minlength="2" maxlength="100">
+                    <label for="blend-phone">Телефон</label>
+                    <input id="blend-phone" name="customer_phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+7 999 123-45-67" required maxlength="20">
+                    <label for="blend-address">Адрес доставки</label>
+                    <input id="blend-address" name="delivery_address" autocomplete="street-address" placeholder="Город, улица, дом" required minlength="5" maxlength="300">
+                    <label for="blend-volume">Общий объём</label>
+                    <div class="custom-order-volume">
+                        <input id="blend-volume" name="total_volume_ml" type="number" min="100" max="10000" step="50" value="500" required>
+                        <span>мл</span>
+                    </div>
+                    <label for="blend-notes">Пожелания <span>необязательно</span></label>
+                    <textarea id="blend-notes" name="notes" rows="3" maxlength="1000" placeholder="Например, желаемая насыщенность вкуса"></textarea>
+                </fieldset>
+
+                <p class="custom-order-consent">Отправляя заявку, вы не оплачиваете заказ. Цена и возможность изготовления будут подтверждены отдельно.</p>
+                <button class="btn btn--primary custom-order-submit" id="blend-submit" type="submit">Отправить на расчёт</button>
+            </form>
+
+            <div class="custom-order-result" id="blend-result" role="status" hidden></div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer__inner">
+            <div class="footer__col">
+                <div class="footer__logo-group"><img src="assets/images/logo_full.png" alt="Dr. DarSun"><span class="footer__brand-text">Dr. DarSun</span></div>
+                <p class="footer__desc">Растительные масла и продукты из семян. Сделано с душой.</p>
+            </div>
+            <div class="footer__col">
+                <h4>Покупателям</h4>
+                <a href="catalog.html">Каталог</a>
+                <a href="custom-order.html">Собрать свою смесь</a>
+                <a href="delivery.html">Доставка</a>
+            </div>
+            <div class="footer__col">
+                <h4>Контакты</h4>
+                <a href="mailto:drdarsunhelper@gmail.com">drdarsunhelper@gmail.com</a>
+                <a href="https://t.me/drdarsun">Telegram</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script type="module" src="js/custom-order.js?v=site-auth-2"></script>
+    <script src="js/burger.js?v=production-nav-2"></script>
+    <script type="module" src="js/auth-header.js?v=site-auth-2"></script>
+</body>
+</html>

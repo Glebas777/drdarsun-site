@@ -1,6 +1,7 @@
-import { supabase } from './supabase-client.js';
-import { addToCart, updateCartCount } from './cart.js';
+import { supabase } from './supabase-client.js?v=site-auth-2';
+import { addToCart, getFulfillmentFlags, updateCartCount } from './cart.js?v=cart-sync-1';
 import { toggleFavorite } from './favorites.js';
+import { getGuestFavoriteIds, toggleGuestFavorite } from './guest-favorites.mjs';
 import { SAMPLE_PRODUCTS } from './catalog-demo-products.js';
 
 const urlParams = new URLSearchParams(window.location.search);
@@ -98,20 +99,67 @@ function showProductNotFound() {
 }
 
 async function renderProduct(product, isDemo = false) {
+    if (!isDemo) {
+        try {
+            const viewed = JSON.parse(localStorage.getItem('drdarsun-viewed-products') || '[]');
+            const next = [String(product.id), ...viewed.map(String).filter(id => id !== String(product.id))].slice(0, 20);
+            localStorage.setItem('drdarsun-viewed-products', JSON.stringify(next));
+        } catch (error) {
+            console.warn('Viewed product history could not be saved:', error);
+        }
+    }
     document.getElementById('product-name').textContent = product.name;
-    document.getElementById('product-price').textContent = `${new Intl.NumberFormat('ru-RU').format(Number(product.price) || 0)} ₽`;
+    const productPrice = product.price == null || product.price === '' ? Number.NaN : Number(product.price);
+    document.getElementById('product-price').textContent = Number.isFinite(productPrice)
+        ? `${new Intl.NumberFormat('ru-RU').format(productPrice)} ₽`
+        : 'Цена уточняется';
     document.getElementById('product-desc').textContent = product.description || '';
     document.getElementById('spec-volume').textContent = product.volume || 'Не указан';
     document.getElementById('spec-pressing').textContent = product.pressing_type || 'Не указан';
-    document.getElementById('spec-shelf-life').textContent = Number.isSafeInteger(Number(product.shelf_life_months))
-        ? `${Number(product.shelf_life_months)} месяцев`
+    const shelfLifeMonths = product.shelf_life_months == null || product.shelf_life_months === ''
+        ? Number.NaN
+        : Number(product.shelf_life_months);
+    document.getElementById('spec-shelf-life').textContent = Number.isSafeInteger(shelfLifeMonths) && shelfLifeMonths > 0
+        ? `${shelfLifeMonths} месяцев`
         : 'Не указан';
     document.getElementById('spec-packaging').textContent = product.packaging_type || 'Не указана';
+    document.getElementById('spec-ingredients').textContent =
+        typeof product.ingredients === 'string' && product.ingredients.trim()
+            ? product.ingredients.trim().slice(0, 1000)
+            : 'Проверьте маркировку на упаковке';
+    document.getElementById('spec-allergens').textContent =
+        typeof product.allergens === 'string' && product.allergens.trim()
+            ? product.allergens.trim().slice(0, 500)
+            : 'Проверьте маркировку на упаковке';
+    document.getElementById('spec-storage').textContent =
+        typeof product.storage_conditions === 'string' && product.storage_conditions.trim()
+            ? product.storage_conditions.trim().slice(0, 500)
+            : 'Проверьте маркировку на упаковке';
+    document.getElementById('spec-storage-opened').textContent =
+        typeof product.storage_after_opening === 'string' && product.storage_after_opening.trim()
+            ? product.storage_after_opening.trim().slice(0, 500)
+            : 'Проверьте маркировку на упаковке';
     renderOilComposition(product);
 
     const demoNote = document.getElementById('demo-product-note');
     const addButton = document.getElementById('add-to-cart-btn');
     const favoriteButton = document.getElementById('favorite-btn');
+    const fulfillmentNote = document.getElementById('product-fulfillment');
+    const fulfillment = getFulfillmentFlags(product);
+    const isPerishable = fulfillment.is_perishable;
+    const madeToOrder = fulfillment.made_to_order;
+    if (madeToOrder && fulfillmentNote) {
+        fulfillmentNote.hidden = false;
+        fulfillmentNote.classList.toggle('product-fulfillment-note--perishable', isPerishable);
+        fulfillmentNote.textContent = isPerishable
+            ? 'Скоропортящийся продукт: изготовим после оформления заказа. Срок готовности подтвердим отдельно.'
+            : 'Этот продукт готовится под заказ. Срок готовности подтвердим отдельно.';
+        document.getElementById('product-availability').textContent =
+            'Фактические остатки на сайте не отображаются; возможность и сроки изготовления подтвердим перед заказом.';
+    } else {
+        document.getElementById('product-availability').textContent =
+            'Оформляется как обычный заказ. Фактические остатки на сайте не отображаются.';
+    }
     if (isDemo) {
         document.querySelector('.product-kicker').textContent = 'ДЕМО-ПРИМЕР · НЕ ПРОДАЁТСЯ';
         demoNote.hidden = false;
@@ -120,7 +168,11 @@ async function renderProduct(product, isDemo = false) {
         addButton.title = 'Демонстрационные товары нельзя заказать';
         favoriteButton.hidden = true;
         document.querySelector('.product-reviews').hidden = true;
+    } else if (!Number.isFinite(productPrice) || productPrice < 0) {
+        addButton.disabled = true;
+        addButton.title = 'Добавление недоступно: цена товара не указана';
     }
+    if (!isDemo && madeToOrder) addButton.textContent = 'Добавить под заказ';
 
     const mainImg = document.getElementById('main-img');
     mainImg.alt = product.name || 'Товар Dr. DarSun';
@@ -141,48 +193,72 @@ async function renderProduct(product, isDemo = false) {
                 id: product.id,
                 name: product.name,
                 price: product.price,
-                image: product.image_url || placeholderImage
+                image: product.image_url || placeholderImage,
+                ...fulfillment
             });
         } finally {
             addButton.disabled = false;
         }
     });
 
-    const { data: sessionData, error: sessionError } = await supabase.auth.getSession();
-    if (sessionError) {
-        console.error('Favorite session lookup failed:', sessionError);
-    } else if (sessionData.session) {
-        const userId = sessionData.session.user.id;
-        const { data: favorite, error: favoriteError } = await supabase
-            .from('favorites')
-            .select('product_id')
-            .eq('user_id', userId)
-            .eq('product_id', String(product.id))
-            .maybeSingle();
-        if (favoriteError) console.error('Favorite lookup failed:', favoriteError);
-        const updateFavoriteButton = (isFavorite) => {
-            favoriteButton.classList.toggle('is-favorite', isFavorite);
-            favoriteButton.setAttribute('aria-pressed', String(isFavorite));
-            favoriteButton.setAttribute('aria-label', isFavorite ? 'Убрать из избранного' : 'Добавить в избранное');
-            favoriteButton.textContent = isFavorite ? '♥' : '♡';
-        };
-        updateFavoriteButton(Boolean(favorite));
-        favoriteButton.addEventListener('click', async () => {
-            favoriteButton.disabled = true;
-            try {
-                updateFavoriteButton(await toggleFavorite(userId, product.id));
-            } catch (favoriteToggleError) {
-                console.error('Favorite toggle failed:', favoriteToggleError);
-                window.showToast?.('Не удалось изменить избранное. Проверьте подключение.', 'error');
-            } finally {
-                favoriteButton.disabled = false;
+    const productId = String(product.id);
+    let userId = null;
+    let accountFavorites = new Set();
+    try {
+        const { data: sessionData, error: sessionError } = await supabase.auth.getSession();
+        if (sessionError) throw sessionError;
+        userId = sessionData.session?.user.id || null;
+        if (userId) {
+            const { data: favorite, error: favoriteError } = await supabase
+                .from('favorites')
+                .select('product_id')
+                .eq('user_id', userId)
+                .eq('product_id', productId)
+                .maybeSingle()
+                .abortSignal(AbortSignal.timeout(8000));
+            if (favoriteError) throw favoriteError;
+            if (favorite) accountFavorites.add(productId);
+        }
+        const guestFavorites = getGuestFavoriteIds();
+        updateFavoriteButton(accountFavorites.has(productId) || guestFavorites.has(productId));
+    } catch (favoriteLoadError) {
+        console.error('Favorite state could not be loaded:', favoriteLoadError);
+        window.showToast?.('Не удалось загрузить состояние избранного.', 'error');
+    }
+
+    favoriteButton.addEventListener('click', async () => {
+        favoriteButton.disabled = true;
+        try {
+            const guestFavorites = getGuestFavoriteIds();
+            if (!userId || guestFavorites.has(productId)) {
+                toggleGuestFavorite(productId);
+                if (userId && accountFavorites.has(productId)) {
+                    await toggleFavorite(userId, productId);
+                    accountFavorites.delete(productId);
+                }
+            } else {
+                const isFavorite = await toggleFavorite(userId, productId);
+                if (isFavorite) accountFavorites.add(productId);
+                else accountFavorites.delete(productId);
             }
-        });
-    } else {
-        favoriteButton.addEventListener('click', () => {
-            window.showToast?.('Войдите в аккаунт, чтобы сохранять избранное.', 'error');
-            window.location.href = `login.html?redirect=${encodeURIComponent(window.location.pathname + window.location.search)}`;
-        });
+            const isFavorite = accountFavorites.has(productId) || getGuestFavoriteIds().has(productId);
+            updateFavoriteButton(isFavorite);
+            if (!userId && isFavorite) {
+                window.showToast?.('Сохранено в избранном на этом устройстве. После входа можно перенести в аккаунт.');
+            }
+        } catch (favoriteToggleError) {
+            console.error('Favorite toggle failed:', favoriteToggleError);
+            window.showToast?.('Не удалось сохранить избранное. Проверьте подключение и хранилище браузера.', 'error');
+        } finally {
+            favoriteButton.disabled = false;
+        }
+    });
+
+    function updateFavoriteButton(isFavorite) {
+        favoriteButton.classList.toggle('is-favorite', isFavorite);
+        favoriteButton.setAttribute('aria-pressed', String(isFavorite));
+        favoriteButton.setAttribute('aria-label', isFavorite ? 'Убрать из избранного' : 'Добавить в избранное');
+        favoriteButton.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg>';
     }
 
     await loadReviews(product.id);
@@ -193,10 +269,12 @@ async function renderProduct(product, isDemo = false) {
 async function loadReviews(productId) {
     const container = document.getElementById('reviews-list');
     if (!container) return;
+    await initializeProductReviewForm(productId);
 
-    const { data: reviews, error } = await supabase.from('reviews')
-        .select('user_name,rating,text,created_at')
+    const { data: reviews, error } = await supabase.from('brand_reviews')
+        .select('user_name,rating,created_at')
         .eq('product_id', productId)
+        .eq('status', 'approved')
         .order('created_at', { ascending: false })
         .limit(30);
     container.replaceChildren();
@@ -232,11 +310,71 @@ async function loadReviews(productId) {
             ? `${'★'.repeat(rating)}${'☆'.repeat(5 - rating)}`
             : '';
         top.append(name, stars);
-        const text = document.createElement('p');
-        text.textContent = review.text || '';
-        card.append(top, text);
+        card.append(top);
         container.appendChild(card);
     });
+}
+
+async function initializeProductReviewForm(productId) {
+    const form = document.getElementById('product-review-form');
+    const loginLink = document.getElementById('product-review-login-link');
+    const nameInput = document.getElementById('product-review-user-name');
+    const status = document.getElementById('product-review-status');
+    const submitButton = document.getElementById('product-review-submit');
+    if (!form || !loginLink || !nameInput || !status || !submitButton) return;
+
+    const { data, error } = await supabase.auth.getSession();
+    if (error) {
+        console.error('Product review session lookup failed:', error);
+        status.textContent = 'Не удалось проверить вход. Обновите страницу и попробуйте снова.';
+        return;
+    }
+    const session = data.session;
+    if (!session) {
+        loginLink.hidden = false;
+        loginLink.href = `login.html?redirect=${encodeURIComponent(window.location.pathname + window.location.search + '#product-reviews')}`;
+        return;
+    }
+
+    const metadata = session.user?.user_metadata || {};
+    nameInput.value = metadata.full_name || metadata.name || session.user?.email?.split('@')[0] || '';
+    form.hidden = false;
+    form.addEventListener('submit', async event => {
+        event.preventDefault();
+        if (!form.reportValidity()) return;
+        submitButton.disabled = true;
+        status.textContent = '';
+        try {
+            const { data: currentData, error: currentSessionError } = await supabase.auth.getSession();
+            if (currentSessionError) throw currentSessionError;
+            if (!currentData.session) throw new Error('Войдите в аккаунт, чтобы оставить отзыв.');
+            const formData = new FormData(form);
+            const response = await fetch('https://drdarsun-site-main.layero.app/api/reviews/submit', {
+                method: 'POST',
+                headers: {
+                    Authorization: `Bearer ${currentData.session.access_token}`,
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    product_id: productId,
+                    user_name: nameInput.value,
+                    rating: Number(formData.get('rating'))
+                })
+            });
+            const result = await response.json().catch(() => null);
+            if (!response.ok) throw new Error(result?.error || 'Не удалось отправить отзыв.');
+            const submittedName = nameInput.value;
+            form.reset();
+            nameInput.value = submittedName;
+            status.textContent = 'Спасибо! Отзыв отправлен на проверку и появится после публикации.';
+            window.showToast?.('Отзыв отправлен на проверку.', 'success');
+        } catch (submitError) {
+            status.textContent = submitError.message || 'Не удалось отправить отзыв. Попробуйте позже.';
+            window.showToast?.(status.textContent, 'error');
+        } finally {
+            submitButton.disabled = false;
+        }
+    }, { once: true });
 }
 
 loadProduct();

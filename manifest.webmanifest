@@ -1,0 +1,18 @@
+{
+  "name": "Dr. DarSun",
+  "short_name": "DarSun",
+  "description": "Натуральные растительные масла и продукты Dr. DarSun",
+  "lang": "ru",
+  "start_url": "/index.html",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f7f4ea",
+  "theme_color": "#4a5d43",
+  "icons": [
+    {
+      "src": "assets/images/banner.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
